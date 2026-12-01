@@ -1,5 +1,6 @@
 
 import React from "react";
+import { FaWhatsapp } from "react-icons/fa";
 import "../Style/whatsappButton.css";
 
 const PHONE = "212648590094";
@@ -8,18 +9,15 @@ const WhatsAppButton = ({ property }) => {
   const message = property
     ? `Bonjour A2E Immobilier,
 
-Je suis intéressé(e) par votre bien :
-${property.title}
-Référence : ${property.reference || "Non renseignée"}
+Je suis intéressé(e) par ${property.title}.
+Référence : ${property.reference || "Non renseignée"}.
 
-Je souhaiterais obtenir davantage d'informations et connaître les disponibilités pour une visite.
+Je souhaiterais obtenir davantage d'informations et organiser une visite.
 
 Merci.`
     : `Bonjour A2E Immobilier,
 
-Je souhaite obtenir davantage d'informations concernant vos biens immobiliers proposés à la vente.
-
-Pourriez-vous me renseigner ?
+Je souhaite obtenir davantage d'informations concernant vos biens immobiliers.
 
 Merci.`;
 
@@ -33,15 +31,11 @@ Merci.`;
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Contacter A2E Immobilier sur WhatsApp"
-      onClick={() => {
-        // Track the click, not a confirmed message
-        if (window.gtag) {
-          window.gtag("event", "whatsapp_click");
-        }
-      }}
     >
-      <i className="fab fa-whatsapp"></i>
-      <span>Contactez-nous</span>
+      <FaWhatsapp className="whatsapp-icon" />
+      <span className="whatsapp-tooltip">
+        Contactez-nous sur WhatsApp
+      </span>
     </a>
   );
 };
