@@ -1,6 +1,6 @@
 
 import React from "react";
-import "./WhatsAppButton.css";
+import "../Style/whatsappButton.css";
 
 const PHONE = "212648590094";
 
