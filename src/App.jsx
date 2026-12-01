@@ -22,12 +22,14 @@ import ProjectsPage from "./Views/ProjectPage";
 import ProjectUnitsAdmin from "./Admin/Projects";
 import FinancerMonBien from "./Views/FinanceSimulator";
 import SEO from "./Components/SEO";
+import WhatsAppButton from "./Components/WhatsAppButton";
 
 function App() {
   return (
     <>
       <SEO />
       <Navb />
+      <WhatsAppButton />
       <ScrollToTop />
       <Routes>
         {/* Main Dashboard */}
