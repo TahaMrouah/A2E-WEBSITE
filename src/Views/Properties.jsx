@@ -1,598 +1,247 @@
-import React, { useState } from "react";
-import "../Style/properties.css";
-import ScrollToTopButton from "../Components/scrollToTop";
-import FinanceFloatingButton from "../Components/FinanceFloatingButton";
+import * as React from "react";
 
-import {
-  FaMapMarkerAlt,
-  FaRulerCombined,
-  FaBed,
-  FaBath,
-  FaPhoneAlt,
-  FaWhatsapp,
-  FaArrowRight,
-  FaHome,
-  FaCar,
-  FaTree,
-  FaSwimmingPool,
-  FaCouch,
-  FaUtensils,
-  FaDoorOpen,
-  FaWarehouse,
-  FaKey,
-} from "react-icons/fa";
-import { resolvePropertyImage } from "../Data/propertyImage";
+import Card from "@mui/material/Card";
+import "../Style/cards.css";
+
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation, Pagination, Autoplay } from "swiper/modules";
+
 import { Link } from "react-router-dom";
 
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
+
+import {
+  FaArrowRight,
+  FaBed,
+  FaBath,
+  FaRulerCombined,
+  FaMapMarkerAlt,
+} from "react-icons/fa";
+
 import useProperties from "../hooks/useProperties";
+import { resolvePropertyImage } from "../Data/propertyImage";
 
-/* =========================================================
-   CHARACTERISTIC ICONS
-
-   Used later if you add custom characteristics
-   from the admin property form.
-========================================================= */
-
-const characteristicIcons = {
-  bed: FaBed,
-  bath: FaBath,
-  surface: FaRulerCombined,
-  home: FaHome,
-  car: FaCar,
-  tree: FaTree,
-  pool: FaSwimmingPool,
-  living: FaCouch,
-  kitchen: FaUtensils,
-  door: FaDoorOpen,
-  warehouse: FaWarehouse,
-  key: FaKey,
-};
-const propertyCategories = {
-  villa: {
-    title: "Villas à vendre",
-    description: "Découvrez nos villas à vendre à Casablanca et Bouskoura.",
-    terms: ["villa", "villas"],
-  },
-  appartement: {
-    title: "Appartements à vendre",
-    description:
-      "Découvrez nos appartements à vendre à Casablanca et ses environs.",
-    terms: ["appartement", "appartements", "apartment"],
-  },
-};
-
-function normalizeText(value = "") {
-  return String(value)
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .trim();
+function OffersTitle() {
+  return (
+    <div className="offers-title">
+      <h6>Nos Offres</h6>
+      <h1>Des biens d'exception sélectionnés pour vous</h1>
+    </div>
+  );
 }
 
-function Properties({ category }) {
-  /* =====================================================
-       LOAD PROPERTIES FROM MONGODB
-    ===================================================== */
-
+export default function RecipeReviewCard() {
   const { properties, loading, error } = useProperties();
-  const categoryConfig = category ? propertyCategories[category] : null;
-
-  const filteredProperties = categoryConfig
-    ? properties.filter((property) => {
-        const type = normalizeText(property.type);
-
-        return categoryConfig.terms.some((term) =>
-          type.includes(normalizeText(term)),
-        );
-      })
-    : properties;
-
-  /* =====================================================
-       LIGHTBOX STATE
-    ===================================================== */
-
-  const [selectedProperty, setSelectedProperty] = useState(null);
-
-  const [selectedImage, setSelectedImage] = useState(null);
-
-  /* =====================================================
-       OPEN LIGHTBOX
-    ===================================================== */
-
-  const openLightbox = (property, index) => {
-    setSelectedProperty(property);
-    setSelectedImage(index);
-  };
-
-  /* =====================================================
-       CLOSE LIGHTBOX
-    ===================================================== */
-
-  const closeLightbox = () => {
-    setSelectedProperty(null);
-    setSelectedImage(null);
-  };
-
-  /* =====================================================
-       PREVIOUS IMAGE
-    ===================================================== */
-
-  const showPreviousImage = (e) => {
-    e.stopPropagation();
-
-    if (
-      !selectedProperty ||
-      !selectedProperty.images ||
-      selectedProperty.images.length === 0
-    ) {
-      return;
-    }
-
-    setSelectedImage((current) => {
-      if (current === 0) {
-        return selectedProperty.images.length - 1;
-      }
-
-      return current - 1;
-    });
-  };
-
-  /* =====================================================
-       NEXT IMAGE
-    ===================================================== */
-
-  const showNextImage = (e) => {
-    e.stopPropagation();
-
-    if (
-      !selectedProperty ||
-      !selectedProperty.images ||
-      selectedProperty.images.length === 0
-    ) {
-      return;
-    }
-
-    setSelectedImage((current) => {
-      if (current === selectedProperty.images.length - 1) {
-        return 0;
-      }
-
-      return current + 1;
-    });
-  };
-
-  /* =====================================================
-       LOADING
-    ===================================================== */
 
   if (loading) {
     return (
-      <main className="properties-page">
-        <section className="properties-section">
-          <div
-            style={{
-              minHeight: "400px",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: "10px",
-            }}
-          >
-            <h2>Chargement des propriétés...</h2>
-
-            <p>Connexion à notre sélection immobilière.</p>
-          </div>
+      <>
+        <OffersTitle />
+        <section className="cards property-grid" id="offres">
+          <p className="properties-message">Chargement des propriétés...</p>
         </section>
-      </main>
+      </>
     );
   }
 
-  /* =====================================================
-       ERROR
-    ===================================================== */
-
   if (error) {
     return (
-      <main className="properties-page">
-        <section className="properties-section">
-          <div
-            style={{
-              minHeight: "400px",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-              textAlign: "center",
-              gap: "10px",
-            }}
-          >
-            <span className="section-label">A2E IMMOBILIER</span>
-
-            <h2>Impossible de charger les propriétés</h2>
-
-            <p>{error}</p>
-          </div>
+      <>
+        <OffersTitle />
+        <section className="cards property-grid" id="offres">
+          <p className="properties-message">
+            Impossible de charger les propriétés.
+          </p>
         </section>
-      </main>
+      </>
     );
   }
 
   return (
-    <main className="properties-page">
-      {/* =====================================================
-                HERO
-            ===================================================== */}
-
-      <section className="properties-hero">
-        <div className="properties-hero-overlay"></div>
-
-        <div className="properties-hero-content">
-          <span className="properties-label">A2E IMMOBILIER</span>
-
-          <h1>
-            {categoryConfig?.title || "Nos propriétés"}
-            {categoryConfig && " à Casablanca"}
-          </h1>
-
+    <>
+      <section className="property-category-links">
+        <div className="property-category-links__intro">
+          <span className="offers-kicker">NOS CATÉGORIES</span>
+          <h2>Quel bien recherchez-vous ?</h2>
           <p>
-            {categoryConfig?.description ||
-              "Découvrez une sélection de biens immobiliers à vendre à Casablanca et ses environs."}
-          </p>
-        </div>
-      </section>
-
-      {/* =====================================================
-                PROPERTY LIST
-            ===================================================== */}
-
-      <section className="properties-section">
-        {/* =================================================
-                    SECTION HEADING
-                ================================================= */}
-
-        <div className="properties-heading">
-          <div>
-            <span className="section-label">NOTRE SÉLECTION</span>
-
-            <h2>Des propriétés qui vous ressemblent</h2>
-          </div>
-
-          <p>
-            Villas, appartements et propriétés haut standing sélectionnés par
-            notre équipe.
+            Découvrez notre sélection immobilière à Casablanca et ses environs.
           </p>
         </div>
 
-        {/* =================================================
-                    EMPTY STATE
-                ================================================= */}
+        <div className="property-category-links__grid">
+          <Link className="property-category-card" to="/properties/villas-a-vendre">
+            <span>01</span>
+            <h3>Villas à vendre</h3>
+            <p>Découvrez nos villas et propriétés de standing.</p>
+            <span className="property-category-card__link">
+              Découvrir les villas →
+            </span>
+          </Link>
 
-        {filteredProperties.length === 0 && (
-          <div
-            style={{
-              padding: "80px 20px",
-              textAlign: "center",
-            }}
+          <Link
+            className="property-category-card"
+            to="/properties/appartements-a-vendre"
           >
-            <FaHome
-              style={{
-                fontSize: "40px",
-                color: "#b08a36",
-                marginBottom: "15px",
-              }}
-            />
+            <span>02</span>
+            <h3>Appartements à vendre</h3>
+            <p>Trouvez un appartement adapté à votre projet.</p>
+            <span className="property-category-card__link">
+              Découvrir les appartements →
+            </span>
+          </Link>
 
-            <h3>Aucune propriété disponible</h3>
+          <Link
+            className="property-category-card"
+            to="/bureaux-a-vendre-casablanca"
+          >
+            <span>03</span>
+            <h3>Bureaux à vendre</h3>
+            <p>Explorez nos opportunités immobilières professionnelles.</p>
+            <span className="property-category-card__link">
+              Découvrir les bureaux →
+            </span>
+          </Link>
 
-            <p>Nos nouvelles propriétés seront bientôt disponibles.</p>
-          </div>
-        )}
+          <Link
+            className="property-category-card"
+            to="/locaux-commerciaux-a-vendre-casablanca"
+          >
+            <span>04</span>
+            <h3>Locaux commerciaux</h3>
+            <p>Découvrez des espaces dédiés à votre activité commerciale.</p>
+            <span className="property-category-card__link">
+              Découvrir les locaux →
+            </span>
+          </Link>
+        </div>
+      </section>
 
-        {/* =================================================
-                    PROPERTY GRID
-                ================================================= */}
+      <OffersTitle />
 
-        {filteredProperties.length > 0 && (
-          <div className="properties-grid">
-            {filteredProperties.map((property) => (
-              <article className="property-card" key={property._id}>
-                {/* =================================================
-                                    IMAGE GALLERY
-                                ================================================= */}
+      <section className="cards property-grid" id="offres">
+        {properties.map((card) => {
+          const images = Array.isArray(card.images) ? card.images : [];
+          const formattedPrice =
+            card.price !== undefined && card.price !== null && card.price !== ""
+              ? `${Number(card.price).toLocaleString("fr-FR")} MAD`
+              : "Prix sur demande";
 
-                <div className="property-image-wrapper">
-                  <div className="property-gallery">
-                    {property.images && property.images.length > 0 ? (
-                      property.images.slice(0, 3).map((image, index) => (
-                        <button
-                          key={index}
-                          className={`gallery-item gallery-item-${index}`}
-                          onClick={() => openLightbox(property, index)}
-                          type="button"
-                          aria-label={`Voir image ${index + 1}`}
-                        >
-                          <img
-                            src={resolvePropertyImage(image)}
-                            alt={`${property.title} - ${index + 1}`}
-                            className="property-image"
-                            loading={index === 0 ? "eager" : "lazy"}
-                            decoding="async"
-                          />
-                        </button>
-                      ))
-                    ) : (
-                      <div
-                        className="gallery-item gallery-item-0"
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          background: "#e4ded3",
-                        }}
-                      >
-                        <FaHome
-                          style={{
-                            fontSize: "45px",
-                            color: "#b08a36",
-                          }}
+          return (
+            <Card key={card._id} className="card property-card">
+              <div className="card-image">
+                <Swiper
+                  modules={[Navigation, Pagination, Autoplay]}
+                  navigation
+                  pagination={{ clickable: true }}
+                  autoplay={{
+                    delay: 5000,
+                    disableOnInteraction: false,
+                    pauseOnMouseEnter: true,
+                  }}
+                  loop={images.length > 1}
+                  speed={700}
+                  className="villa-carousel"
+                >
+                  {images.length > 0 ? (
+                    images.map((image, index) => (
+                      <SwiperSlide key={`${card._id}-image-${index}`}>
+                        <img
+                          src={resolvePropertyImage(image)}
+                          alt={`${card.title || "Propriété"} - photo ${index + 1}`}
+                          loading="lazy"
                         />
-                      </div>
-                    )}
+                      </SwiperSlide>
+                    ))
+                  ) : (
+                    <SwiperSlide>
+                      <div className="no-image">Image non disponible</div>
+                    </SwiperSlide>
+                  )}
+                </Swiper>
+
+                <div className="offer-badge">{card.status || "À VENDRE"}</div>
+                {card.type && <div className="offer-type">{card.type}</div>}
+                <div className="offer-price">{formattedPrice}</div>
+              </div>
+
+              <div className="card-content">
+                {(card.location || card.subheader) && (
+                  <div className="offer-location">
+                    <FaMapMarkerAlt aria-hidden="true" />
+                    <span>{card.location || card.subheader}</span>
                   </div>
+                )}
 
-                  {/* =================================================
-                                        STATUS
-                                    ================================================= */}
+                <h3 className="offer-title">{card.title}</h3>
 
-                  {property.status && (
-                    <span className="property-status">{property.status}</span>
+                <p className="description">
+                  {card.description ||
+                    "Découvrez cette propriété proposée par A2E Immobilier."}
+                </p>
+
+                <div className="offer-features">
+                  {card.surface !== undefined && card.surface !== null && (
+                    <div className="feature">
+                      <FaRulerCombined aria-hidden="true" />
+                      <span>{card.surface} m²</span>
+                    </div>
                   )}
 
-                  {/* =================================================
-                                        TYPE
-                                    ================================================= */}
+                  {card.bedrooms !== undefined && card.bedrooms !== null && (
+                    <div className="feature">
+                      <FaBed aria-hidden="true" />
+                      <span>{card.bedrooms} ch.</span>
+                    </div>
+                  )}
 
-                  {property.type && (
-                    <span className="property-type">{property.type}</span>
+                  {card.bathrooms !== undefined && card.bathrooms !== null && (
+                    <div className="feature">
+                      <FaBath aria-hidden="true" />
+                      <span>{card.bathrooms} sdb</span>
+                    </div>
                   )}
                 </div>
 
-                {/* =================================================
-                                    CARD CONTENT
-                                ================================================= */}
-
-                <div className="property-content">
-                  {/* LOCATION */}
-
-                  {property.location && (
-                    <div className="property-location">
-                      <FaMapMarkerAlt
-                        className="location-icon"
-                        aria-hidden="true"
-                      />
-
-                      <span>{property.location}</span>
-                    </div>
-                  )}
-
-                  {/* TITLE */}
-
-                  <h3>{property.title}</h3>
-
-                  {/* DESCRIPTION */}
-
-                  {property.description && (
-                    <p className="property-description">
-                      {property.description}
-                    </p>
-                  )}
-
-                  {/* =================================================
-                                        PROPERTY DETAILS
-                                    ================================================= */}
-
-                  <div className="property-details">
-                    {/* SURFACE */}
-
-                    {property.surface && (
-                      <div className="property-detail">
-                        <span className="detail-icon">
-                          <FaRulerCombined aria-hidden="true" />
-                        </span>
-
-                        <div>
-                          <small>Surface</small>
-
-                          <strong>{property.surface} m²</strong>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* BEDROOMS */}
-
-                    {property.bedrooms !== undefined &&
-                      property.bedrooms !== null && (
-                        <div className="property-detail">
-                          <span className="detail-icon">
-                            <FaBed aria-hidden="true" />
-                          </span>
-
-                          <div>
-                            <small>Chambres</small>
-
-                            <strong>{property.bedrooms}</strong>
-                          </div>
-                        </div>
-                      )}
-
-                    {/* BATHROOMS */}
-
-                    {property.bathrooms !== undefined &&
-                      property.bathrooms !== null && (
-                        <div className="property-detail">
-                          <span className="detail-icon">
-                            <FaBath aria-hidden="true" />
-                          </span>
-
-                          <div>
-                            <small>Salles de bain</small>
-
-                            <strong>{property.bathrooms}</strong>
-                          </div>
-                        </div>
-                      )}
+                {Array.isArray(card.features) && card.features.length > 0 && (
+                  <div className="offer-tags">
+                    {card.features.slice(0, 2).map((feature, index) => (
+                      <span key={`${card._id}-feature-${index}`}>{feature}</span>
+                    ))}
                   </div>
+                )}
 
-                  {/* =================================================
-                                        FOOTER
-                                    ================================================= */}
-
-                  <div className="property-footer">
-                    {/* PRICE */}
-
-                    <div className="property-price">
-                      <small>Prix</small>
-
-                      <strong>
-                        {property.price !== undefined &&
-                        property.price !== null &&
-                        property.price !== "" ? (
-                          <>
-                            {Number(property.price).toLocaleString("fr-FR")} MAD
-                          </>
-                        ) : (
-                          "Prix sur demande"
-                        )}
-                      </strong>
-                    </div>
-
-                    {/* =================================================
-                                            ACTION BUTTONS
-                                        ================================================= */}
-
-                    <div className="property-actions">
-                      {/* APPELER */}
-
-                      <a
-                        href="tel:+212648590094"
-                        className="property-action call-action"
-                        aria-label="Appelez-nous"
-                      >
-                        <span className="action-icon">
-                          <FaPhoneAlt aria-hidden="true" />
-                        </span>
-
-                        <span className="action-text">Appelez-nous</span>
-                      </a>
-
-                      {/* WHATSAPP */}
-
-                      <a
-                        href="https://wa.me/212648590094"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="property-action whatsapp-action"
-                        aria-label="WhatsApp"
-                      >
-                        <span className="action-icon">
-                          <FaWhatsapp aria-hidden="true" />
-                        </span>
-
-                        <span className="action-text">WhatsApp</span>
-                      </a>
-
-                      {/* DETAILS */}
-
-                      <Link
-                        to={`/properties/${property._id}`}
-                        className="property-action details-action"
-                        aria-label={`Voir les détails de ${property.title}`}
-                      >
-                        <span className="action-text">Détails</span>
-
-                        <span className="action-arrow">
-                          <FaArrowRight aria-hidden="true" />
-                        </span>
-                      </Link>
-                    </div>
-                  </div>
+                <div className="card-footer">
+                  <Link
+                    to={`/properties/${card._id}`}
+                    className="offer-button"
+                    aria-label={`Voir les détails de ${card.title || "cette propriété"}`}
+                  >
+                    <span className="action-text">Voir les détails</span>
+                    <span className="action-arrow">
+                      <FaArrowRight aria-hidden="true" />
+                    </span>
+                  </Link>
                 </div>
-              </article>
-            ))}
-          </div>
+              </div>
+            </Card>
+          );
+        })}
+
+        {properties.length === 0 && (
+          <p className="properties-message">
+            Aucune propriété n'est disponible pour le moment.
+          </p>
         )}
       </section>
 
-      {/* =====================================================
-                SINGLE LIGHTBOX
-            ===================================================== */}
-
-      {selectedProperty &&
-        selectedImage !== null &&
-        selectedProperty.images &&
-        selectedProperty.images.length > 0 && (
-          <div className="image-lightbox" onClick={closeLightbox}>
-            {/* CLOSE */}
-
-            <button
-              className="lightbox-close"
-              onClick={closeLightbox}
-              type="button"
-              aria-label="Fermer"
-            >
-              ×
-            </button>
-
-            {/* PREVIOUS */}
-
-            {selectedProperty.images.length > 1 && (
-              <button
-                className="lightbox-prev"
-                onClick={showPreviousImage}
-                type="button"
-                aria-label="Image précédente"
-              >
-                ‹
-              </button>
-            )}
-
-            {/* IMAGE */}
-
-            <img
-              src={resolvePropertyImage(selectedProperty.images[selectedImage])}
-              alt={`${selectedProperty.title} - ${selectedImage + 1}`}
-              className="lightbox-image"
-              onClick={(e) => e.stopPropagation()}
-            />
-
-            {/* NEXT */}
-
-            {selectedProperty.images.length > 1 && (
-              <button
-                className="lightbox-next"
-                onClick={showNextImage}
-                type="button"
-                aria-label="Image suivante"
-              >
-                ›
-              </button>
-            )}
-
-            {/* COUNTER */}
-
-            <div
-              className="lightbox-counter"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {selectedImage + 1} / {selectedProperty.images.length}
-            </div>
-          </div>
-        )}
-      <FinanceFloatingButton />
-      <ScrollToTopButton />
-    </main>
+      <div className="offers-more-wrapper">
+        <Link to="/properties" className="offers-more-button">
+          Toutes les offres
+          <span>→</span>
+        </Link>
+      </div>
+    </>
   );
 }
-
-export default Properties;

@@ -923,3 +923,217 @@
   .offer-button::before,
   .offers-more-button { transition: none; }
 }
+
+
+/* =========================================================
+   A2E — PROPERTY GRID REDESIGN
+   Append-only overrides: keeps the existing category styling.
+========================================================= */
+
+/* The listings are now a responsive grid, not a horizontal slider. */
+.cards.property-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 22px;
+  width: min(100% - 64px, 1600px);
+  max-width: 1600px;
+  margin: 0 auto 48px;
+  padding: 0;
+  overflow: visible;
+  scroll-snap-type: none;
+  box-sizing: border-box;
+}
+
+.cards.property-grid .property-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  max-width: none !important;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(201, 162, 74, 0.2);
+  border-radius: 8px;
+  background: #fffefa;
+  box-shadow: 0 5px 20px rgba(45, 38, 28, 0.07);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.cards.property-grid .property-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(45, 38, 28, 0.12);
+}
+
+.property-grid .card-image {
+  height: 205px;
+  min-height: 205px;
+}
+
+.property-grid .card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 15px 16px 16px;
+}
+
+.property-grid .offer-location {
+  margin-bottom: 6px;
+  font-size: 0.64rem;
+  letter-spacing: 0.8px;
+}
+
+.property-grid .offer-title {
+  display: -webkit-box;
+  min-height: 2.5em;
+  margin: 0 0 6px;
+  overflow: hidden;
+  color: #25221e;
+  font-size: 1.05rem;
+  line-height: 1.25;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.property-grid .description {
+  display: -webkit-box;
+  min-height: 2.8em;
+  margin: 0 0 10px;
+  overflow: hidden;
+  color: #777168;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.property-grid .offer-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 13px;
+  margin-top: auto;
+  padding: 11px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.property-grid .feature {
+  gap: 5px;
+  font-size: 0.73rem;
+}
+
+.property-grid .feature svg {
+  font-size: 0.78rem;
+}
+
+.property-grid .offer-tags {
+  min-height: 25px;
+  gap: 5px;
+  padding-bottom: 10px;
+}
+
+.property-grid .offer-tags span {
+  max-width: 100%;
+  overflow: hidden;
+  padding: 3px 7px;
+  font-size: 0.6rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.property-grid .card-footer {
+  margin-top: 0;
+}
+
+.property-grid .offer-button {
+  min-height: 38px;
+  padding: 9px 12px;
+  font-size: 0.63rem;
+  letter-spacing: 1px;
+}
+
+.property-grid .offer-price {
+  left: 13px;
+  bottom: 13px;
+  font-size: 1.22rem;
+}
+
+.property-grid .offer-badge {
+  top: 11px;
+  left: 11px;
+  padding: 5px 9px;
+  font-size: 0.56rem;
+}
+
+.property-grid .offer-type {
+  top: 11px;
+  right: 11px;
+  padding: 4px 8px;
+  font-size: 0.55rem;
+}
+
+.properties-message {
+  grid-column: 1 / -1;
+  margin: 20px 0;
+  color: #777168;
+  text-align: center;
+}
+
+/* Three cards on standard laptops and smaller desktop screens. */
+@media (max-width: 1250px) {
+  .cards.property-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: min(100% - 48px, 1120px);
+  }
+}
+
+/* Two cards on tablets. */
+@media (max-width: 850px) {
+  .cards.property-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+    width: calc(100% - 36px);
+  }
+
+  .property-grid .card-image {
+    height: 195px;
+    min-height: 195px;
+  }
+}
+
+/* One card per row on mobile. */
+@media (max-width: 560px) {
+  .cards.property-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    width: calc(100% - 30px);
+    margin-bottom: 32px;
+  }
+
+  .property-grid .card-image {
+    height: 225px;
+    min-height: 225px;
+  }
+
+  .property-grid .card-content {
+    padding: 16px;
+  }
+
+  .property-grid .offer-title {
+    font-size: 1.1rem;
+  }
+
+  .property-grid .offer-features {
+    gap: 10px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cards.property-grid .property-card {
+    transition: none;
+  }
+
+  .cards.property-grid .property-card:hover {
+    transform: none;
+  }
+}
