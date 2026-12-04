@@ -26,13 +26,7 @@ export default function Dashboard() {
   const navigate = useNavigate();
 
   const { properties = [], loading, error } = useProperties();
-const recentProperties = [...properties]
-  .sort(
-    (a, b) =>
-      new Date(b.createdAt || 0).getTime() -
-      new Date(a.createdAt || 0).getTime(),
-  )
-  .slice(0, 5);
+
   const [collaborations, setCollaborations] = useState([]);
   const [collaborationsLoading, setCollaborationsLoading] = useState(true);
   const [collaborationsError, setCollaborationsError] = useState("");
@@ -277,7 +271,7 @@ const recentProperties = [...properties]
               {properties.length === 0 ? (
                 <p>Aucune propriété disponible.</p>
               ) : (
-                recentProperties.map((property) => {
+                properties.slice(0, 5).map((property) => {
                   const propertyImage =
                     Array.isArray(property.images) && property.images.length > 0
                       ? resolvePropertyImage(property.images[0])

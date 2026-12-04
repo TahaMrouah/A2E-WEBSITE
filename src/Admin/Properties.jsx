@@ -23,21 +23,6 @@ import { resolvePropertyImage } from "../Data/propertyImage";
 import "../Style/Admin/properties.css";
 
 function Properties() {
-  const [pinningId, setPinningId] = useState(null);
-const [reordering, setReordering] = useState(false);
-
-const pinnedProperties = [...properties]
-  .filter((property) => property.isPinned)
-  .sort(
-    (a, b) =>
-      (a.displayOrder ?? Number.MAX_SAFE_INTEGER) -
-      (b.displayOrder ?? Number.MAX_SAFE_INTEGER),
-  );
-
-const displayedProperties = [
-  ...pinnedProperties,
-  ...properties.filter((property) => !property.isPinned),
-];
   /* ========================================================
        LOAD PROPERTIES FROM MONGODB
     ======================================================== */
@@ -49,57 +34,7 @@ const displayedProperties = [
     ======================================================== */
 
   const [deletingId, setDeletingId] = useState(null);
-const handleTogglePin = async (property) => {
-  try {
-    setPinningId(property._id);
 
-    await setPropertyPinned(property._id, !property.isPinned);
-
-    await refreshProperties();
-  } catch (err) {
-    console.error("Pin property error:", err);
-    window.alert(err.message || "Impossible de modifier l'épinglage.");
-  } finally {
-    setPinningId(null);
-  }
-};
-const handleMovePinned = async (propertyId, direction) => {
-  const currentIndex = pinnedProperties.findIndex(
-    (property) => property._id === propertyId,
-  );
-
-  const targetIndex = currentIndex + direction;
-
-  if (
-    currentIndex === -1 ||
-    targetIndex < 0 ||
-    targetIndex >= pinnedProperties.length
-  ) {
-    return;
-  }
-
-  const reordered = [...pinnedProperties];
-
-  [reordered[currentIndex], reordered[targetIndex]] = [
-    reordered[targetIndex],
-    reordered[currentIndex],
-  ];
-
-  try {
-    setReordering(true);
-
-    await reorderPinnedProperties(
-      reordered.map((property) => property._id),
-    );
-
-    await refreshProperties();
-  } catch (err) {
-    console.error("Reorder properties error:", err);
-    window.alert(err.message || "Impossible de réorganiser les propriétés.");
-  } finally {
-    setReordering(false);
-  }
-};
   /* ========================================================
        DELETE PROPERTY
     ======================================================== */
@@ -289,7 +224,7 @@ const handleMovePinned = async (propertyId, direction) => {
 
         {properties.length > 0 && (
           <section className="admin-properties-grid">
-            {displayedProperties.map((property) => {
+            {properties.map((property) => {
               const propertyImage = getPropertyImage(property);
 
               return (
@@ -311,74 +246,6 @@ const handleMovePinned = async (propertyId, direction) => {
                         <span>Aucune image</span>
                       </div>
                     )}
-                    {/* PINNING MANAGEMENT */}
-
-<div className="admin-property-pinning">
-  <div className="admin-property-pinning-info">
-    {property.isPinned ? (
-      <>
-        <FaThumbtack />
-        <span>
-          Épinglé · Position {property.displayOrder}
-        </span>
-      </>
-    ) : (
-      <span>Ordre chronologique</span>
-    )}
-  </div>
-
-  <div className="admin-property-pinning-actions">
-    <button
-      type="button"
-      className={
-        property.isPinned
-          ? "admin-pin-button is-pinned"
-          : "admin-pin-button"
-      }
-      onClick={() => handleTogglePin(property)}
-      disabled={pinningId === property._id || reordering}
-    >
-      <FaThumbtack />
-
-      {pinningId === property._id
-        ? "Mise à jour..."
-        : property.isPinned
-          ? "Désépingler"
-          : "Épingler en haut"}
-    </button>
-
-    {property.isPinned && (
-      <div className="admin-pin-order-buttons">
-        <button
-          type="button"
-          title="Monter"
-          aria-label="Monter la propriété"
-          disabled={
-            reordering ||
-            pinnedProperties.findIndex((p) => p._id === property._id) === 0
-          }
-          onClick={() => handleMovePinned(property._id, -1)}
-        >
-          <FaArrowUp />
-        </button>
-
-        <button
-          type="button"
-          title="Descendre"
-          aria-label="Descendre la propriété"
-          disabled={
-            reordering ||
-            pinnedProperties.findIndex((p) => p._id === property._id) ===
-              pinnedProperties.length - 1
-          }
-          onClick={() => handleMovePinned(property._id, 1)}
-        >
-          <FaArrowDown />
-        </button>
-      </div>
-    )}
-  </div>
-</div>
 
                     {/* IMAGE OVERLAY */}
 

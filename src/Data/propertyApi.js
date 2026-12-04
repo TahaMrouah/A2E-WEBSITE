@@ -117,34 +117,3 @@ export async function deleteProperty(id) {
 
     return await response.json();
 }
-export async function setPropertyPinned(id, isPinned) {
-  const response = await fetch(`${API_URL}/${id}/pin`, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    credentials: "include",
-    body: JSON.stringify({ isPinned }),
-  });
-
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.message || "Failed to update pin");
-  }
-
-  return await response.json();
-}
-
-export async function reorderPinnedProperties(orderedIds) {
-  const response = await fetch(`${API_URL}/reorder`, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    credentials: "include",
-    body: JSON.stringify({ orderedIds }),
-  });
-
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.message || "Failed to reorder properties");
-  }
-
-  return await response.json();
-}
