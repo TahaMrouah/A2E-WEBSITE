@@ -1015,7 +1015,97 @@
     transform: translateY(-2px);
 }
 
+/* =========================================
+   PROPERTY PINNING
+========================================= */
 
+.admin-property-pinning {
+  margin: 16px 0;
+  padding: 12px;
+  border: 1px solid #e9e3d8;
+  border-radius: 8px;
+  background: #faf9f6;
+}
+
+.admin-property-pinning-info {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 10px;
+  color: #8a6b2e;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-property-pinning-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.admin-pin-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid #b08a36;
+  border-radius: 6px;
+  background: #fff;
+  color: #8a6b2e;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-pin-button:hover:not(:disabled) {
+  background: #b08a36;
+  color: #fff;
+}
+
+.admin-pin-button.is-pinned {
+  background: #b08a36;
+  color: #fff;
+}
+
+.admin-pin-button:disabled,
+.admin-pin-order-buttons button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.admin-pin-order-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.admin-pin-order-buttons button {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ded8cc;
+  border-radius: 6px;
+  background: #fff;
+  color: #514a3e;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-pin-order-buttons button:hover:not(:disabled) {
+  background: #292620;
+  color: #fff;
+}
+
+@media (max-width: 480px) {
+  .admin-property-pinning-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
 /* ============================================================
    LARGE DESKTOP
 ============================================================ */
