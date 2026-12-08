@@ -1015,97 +1015,194 @@
     transform: translateY(-2px);
 }
 
-/* =========================================
-   PROPERTY PINNING
-========================================= */
 
-.admin-property-pinning {
-  margin: 16px 0;
-  padding: 12px;
-  border: 1px solid #e9e3d8;
-  border-radius: 8px;
-  background: #faf9f6;
+/* ========================================
+   PROPERTY RANKING
+======================================== */
+
+.admin-ranking-section {
+  margin-top: 42px;
+  padding: 24px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  background: #fff;
 }
 
-.admin-property-pinning-info {
+.admin-ranking-section-header {
   display: flex;
   align-items: center;
-  gap: 7px;
-  margin-bottom: 10px;
-  color: #8a6b2e;
-  font-size: 12px;
-  font-weight: 600;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
 }
 
-.admin-property-pinning-actions {
+.admin-ranking-section-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 7px;
+  font-size: 20px;
+}
+
+.admin-ranking-section-header h2 svg {
+  color: #b18a45;
+}
+
+.admin-ranking-section-header p {
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+}
+
+.admin-ranking-section-header > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 50px;
+  background: #f2eee6;
+  color: #8b6a35;
+  font-weight: 700;
+}
+
+.admin-ranking-empty {
+  padding: 35px 20px;
+  border: 2px dashed #d8d1c5;
+  border-radius: 9px;
+  color: #888;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* ========================================
+   DRAG AND DROP
+======================================== */
+
+.admin-property-card[draggable="true"] {
+  cursor: grab;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.admin-property-card[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+.admin-property-card.is-dragging {
+  opacity: 0.4;
+  transform: scale(0.98);
+}
+
+.admin-property-ranking-controls {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  margin-bottom: 15px;
 }
 
-.admin-pin-button {
+.admin-property-drag-handle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #888;
+  font-size: 12px;
+  cursor: grab;
+  user-select: none;
+}
+
+.admin-property-drag-handle svg {
+  font-size: 17px;
+}
+
+.admin-property-pin-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 9px 12px;
-  border: 1px solid #b08a36;
+  gap: 7px;
+  padding: 8px 11px;
+  border: 1px solid #ded8ce;
   border-radius: 6px;
   background: #fff;
-  color: #8a6b2e;
+  color: #666;
   font-size: 12px;
-  font-weight: 600;
   cursor: pointer;
-  transition: 0.2s ease;
+  transition: all 0.2s ease;
 }
 
-.admin-pin-button:hover:not(:disabled) {
-  background: #b08a36;
-  color: #fff;
+.admin-property-pin-button:hover {
+  border-color: #b18a45;
+  color: #9b763a;
 }
 
-.admin-pin-button.is-pinned {
-  background: #b08a36;
-  color: #fff;
+.admin-property-pin-button.active {
+  border-color: #b18a45;
+  background: #f5f0e6;
+  color: #8b6a35;
 }
 
-.admin-pin-button:disabled,
-.admin-pin-order-buttons button:disabled {
-  opacity: 0.45;
+.admin-property-pin-button:disabled {
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
-.admin-pin-order-buttons {
-  display: flex;
-  gap: 6px;
-}
+/* ========================================
+   PINNED BADGE
+======================================== */
 
-.admin-pin-order-buttons button {
-  width: 34px;
-  height: 34px;
-  display: flex;
+.admin-property-pinned-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 2;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  border: 1px solid #ded8cc;
-  border-radius: 6px;
-  background: #fff;
-  color: #514a3e;
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-.admin-pin-order-buttons button:hover:not(:disabled) {
-  background: #292620;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 5px;
+  background: #b18a45;
   color: #fff;
+  font-size: 11px;
+  font-weight: 600;
 }
 
-@media (max-width: 480px) {
-  .admin-property-pinning-actions {
+/* ========================================
+   RANKING FEEDBACK
+======================================== */
+
+.admin-ranking-feedback {
+  margin: 18px 0;
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: #f5f0e6;
+  color: #8b6a35;
+  font-size: 13px;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 600px) {
+  .admin-ranking-section {
+    padding: 15px;
+    margin-top: 25px;
+  }
+
+  .admin-ranking-section-header {
     align-items: flex-start;
-    flex-direction: column;
+  }
+
+  .admin-ranking-section-header h2 {
+    font-size: 17px;
+  }
+
+  .admin-property-ranking-controls {
+    flex-wrap: wrap;
   }
 }
+
 /* ============================================================
    LARGE DESKTOP
 ============================================================ */

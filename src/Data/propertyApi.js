@@ -117,3 +117,29 @@ export async function deleteProperty(id) {
 
     return await response.json();
 }
+
+// ========================================
+// SAVE PROPERTY RANKING
+// ADMIN ONLY
+// ========================================
+
+export async function updatePropertyRanking(ranking) {
+    const response = await fetch(`${API_URL}/ranking`, {
+        method: "PATCH",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify(ranking),
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+        throw new Error(
+            data.message || "Failed to update property ranking"
+        );
+    }
+
+    return data.properties;
+}
