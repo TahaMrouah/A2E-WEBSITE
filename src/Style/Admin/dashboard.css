@@ -1473,6 +1473,350 @@
     }
 }
 
+/* =========================================================
+   A2E DASHBOARD — PROPERTY ROW FIX
+   Matches the actual 5-child JSX structure
+========================================================= */
+
+.admin-property-list {
+    width: 100%;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.admin-property-row {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    min-height: 112px;
+
+    display: grid;
+    grid-template-columns: 18px 82px minmax(0, 1fr) 38px 82px;
+    align-items: center;
+    gap: 14px;
+
+    padding: 14px 16px;
+    margin-bottom: 10px;
+
+    border: 1px solid rgba(50, 45, 35, 0.10);
+    border-radius: 7px;
+
+    background: #fffefa;
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.admin-property-row:hover {
+    border-color: rgba(176, 138, 54, 0.4);
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(41, 38, 32, 0.045);
+}
+
+/* Drag handle */
+
+.dashboard-drag-icon {
+    justify-self: center;
+    color: #aaa397;
+    font-size: 14px;
+    cursor: grab;
+}
+
+.dashboard-drag-icon:hover {
+    color: #b08a45;
+}
+
+/* Image */
+
+.admin-property-image {
+    width: 82px;
+    height: 76px;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #eee9df;
+}
+
+.admin-property-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Information */
+
+.admin-property-info {
+    min-width: 0;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "title price"
+        "location price"
+        "meta price";
+    align-items: center;
+    column-gap: 16px;
+    row-gap: 5px;
+}
+
+.admin-property-info h3 {
+    grid-area: title;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    color: #292620;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.admin-property-location {
+    grid-area: location;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+.admin-property-meta {
+    grid-area: meta;
+    min-width: 0;
+    gap: 12px;
+    font-size: 10px;
+}
+
+.admin-property-price {
+    grid-area: price;
+    min-width: 0;
+    max-width: 150px;
+    text-align: right;
+}
+
+.admin-property-price small {
+    margin-bottom: 5px;
+    font-size: 8px;
+}
+
+.admin-property-price strong {
+    font-size: 12px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* Pin button */
+
+.dashboard-pin-button {
+    width: 36px;
+    height: 36px;
+    justify-self: center;
+    border-radius: 5px;
+}
+
+/* Edit button */
+
+.admin-property-edit {
+    width: auto;
+    min-width: 78px;
+    height: 38px;
+    justify-self: end;
+    padding: 0 12px;
+    margin-right: 2px;
+    border-radius: 5px;
+    white-space: nowrap;
+    font-size: 11px;
+}
+
+.admin-property-edit span {
+    display: inline-block;
+}
+
+/* Dragging */
+
+.admin-property-row.dashboard-dragging {
+    opacity: 0.4;
+    border: 1px dashed #b08a45;
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+    .admin-property-row {
+        grid-template-columns: 16px 70px minmax(0, 1fr) 36px 40px;
+        gap: 10px;
+        min-height: 96px;
+        padding: 11px;
+    }
+
+    .admin-property-image {
+        width: 70px;
+        height: 68px;
+    }
+
+    .admin-property-info {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "title"
+            "location"
+            "meta"
+            "price";
+        row-gap: 5px;
+    }
+
+    .admin-property-price {
+        max-width: 100%;
+        text-align: left;
+    }
+
+    .admin-property-price small {
+        display: none;
+    }
+
+    .admin-property-price strong {
+        font-size: 10px;
+    }
+
+    .admin-property-edit {
+        width: 38px;
+        min-width: 38px;
+        height: 38px;
+        padding: 0;
+        margin: 0;
+        font-size: 0;
+    }
+
+    .admin-property-edit svg {
+        font-size: 16px;
+    }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+    .admin-property-row {
+        grid-template-columns: 13px 66px minmax(0, 1fr) 34px 34px;
+        gap: 8px;
+        min-height: 100px;
+        padding: 10px 8px;
+        margin-bottom: 9px;
+        border-radius: 6px;
+    }
+
+    .admin-property-image {
+        width: 66px;
+        height: 68px;
+    }
+
+    .admin-property-info {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "title"
+            "location"
+            "meta"
+            "price";
+        row-gap: 5px;
+    }
+
+    .admin-property-info h3 {
+        font-size: 12px;
+    }
+
+    .admin-property-location {
+        font-size: 9px;
+    }
+
+    .admin-property-meta {
+        flex-wrap: wrap;
+        gap: 7px;
+        font-size: 9px;
+    }
+
+    .admin-property-meta span {
+        gap: 3px;
+    }
+
+    .admin-property-price {
+        text-align: left;
+        max-width: 100%;
+    }
+
+    .admin-property-price small {
+        display: none;
+    }
+
+    .admin-property-price strong {
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    .dashboard-pin-button,
+    .admin-property-edit {
+        width: 32px;
+        min-width: 32px;
+        height: 34px;
+        padding: 0;
+        margin: 0;
+        justify-self: center;
+    }
+
+    .admin-property-edit {
+        font-size: 0;
+    }
+
+    .dashboard-ranking-group {
+        padding: 12px;
+    }
+
+    .dashboard-ranking-group .admin-property-row {
+        margin-bottom: 9px;
+    }
+}
+
+/* =========================================================
+   VERY SMALL PHONES
+========================================================= */
+
+@media (max-width: 380px) {
+    .admin-property-row {
+        grid-template-columns: 11px 56px minmax(0, 1fr) 30px 30px;
+        gap: 6px;
+        padding: 8px 6px;
+    }
+
+    .admin-property-image {
+        width: 56px;
+        height: 60px;
+    }
+
+    .admin-property-info h3 {
+        font-size: 11px;
+    }
+
+    .admin-property-meta {
+        gap: 5px;
+        font-size: 8px;
+    }
+
+    .admin-property-location {
+        font-size: 8px;
+    }
+
+    .dashboard-pin-button,
+    .admin-property-edit {
+        width: 29px;
+        min-width: 29px;
+        height: 31px;
+    }
+}
+
 @media (max-width: 650px) {
   .dashboard-ranking-group {
     padding: 12px;
