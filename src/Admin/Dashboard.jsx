@@ -400,12 +400,7 @@ const handleDashboardSectionDrop = async (event, shouldBePinned) => {
         )}
 
         {/* STATISTICS */}
-        <section
-          className="admin-statistics"
-          style={{
-            gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-          }}
-        >
+       <section className="admin-statistics">
           <div className="admin-stat-card">
             <div className="admin-stat-icon">
               <FaBuilding />
@@ -738,15 +733,7 @@ const handleDashboardSectionDrop = async (event, shouldBePinned) => {
             </div>
 
             {/* COLLABORATION SUMMARY */}
-            <section
-              style={{
-                marginTop: 30,
-                padding: 22,
-                background: "#fff",
-                border: "1px solid #e9e5dc",
-                borderRadius: 10,
-              }}
-            >
+           <section className="admin-collaboration-card">
               <span className="admin-section-label">CONTACTS CLIENTS</span>
 
               <h2 style={{ margin: "8px 0" }}>Demandes de collaboration</h2>
@@ -795,7 +782,7 @@ const handleDashboardSectionDrop = async (event, shouldBePinned) => {
           </div>
         </section>
         {/* PROJECT MANAGEMENT */}
-        <section className="admin-projects-section" style={{ marginTop: 40 }}>
+       <section className="admin-projects-section">
           <div className="admin-section-header">
             <div>
               <span className="admin-section-label">
