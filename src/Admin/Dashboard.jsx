@@ -16,7 +16,13 @@ import {
   FaHandshake,
   FaLeaf,
 } from "react-icons/fa";
-
+import {
+  FaGripVertical,
+  FaThumbtack,
+} from "react-icons/fa";
+import {
+  updatePropertyRanking,
+} from "../Data/propertyApi";
 import API_URL from "../configs/api";
 import useProperties from "../hooks/useProperties";
 import { resolvePropertyImage } from "../Data/propertyImage";
@@ -30,6 +36,201 @@ export default function Dashboard() {
   const [collaborations, setCollaborations] = useState([]);
   const [collaborationsLoading, setCollaborationsLoading] = useState(true);
   const [collaborationsError, setCollaborationsError] = useState("");
+
+const [orderedProperties, setOrderedProperties] = useState([]);
+const [draggedId, setDraggedId] = useState(null);
+const [savingRanking, setSavingRanking] = useState(false);
+const [rankingError, setRankingError] = useState("");
+
+// Keep local ranking synchronized with MongoDB data
+useEffect(() => {
+  setOrderedProperties(properties);
+}, [properties]);
+
+// Save complete ranking
+const saveDashboardRanking = async (nextProperties) => {
+  try {
+    setSavingRanking(true);
+    setRankingError("");
+
+    setOrderedProperties(nextProperties);
+
+    const pinnedIds = nextProperties
+      .filter((property) => property.isPinned)
+      .map((property) => property._id);
+
+    const unpinnedIds = nextProperties
+      .filter((property) => !property.isPinned)
+      .map((property) => property._id);
+
+    const savedProperties = await updatePropertyRanking({
+      pinnedIds,
+      unpinnedIds,
+    });
+
+    setOrderedProperties(savedProperties);
+
+  } catch (err) {
+    console.error("Dashboard ranking error:", err);
+
+    setRankingError(
+      err.message || "Impossible d'enregistrer le classement."
+    );
+
+    // Reload the actual server order after a failed save
+    try {
+      const response = await fetch(
+        "https://api.a2eimmo.ma/api/properties"
+      );
+
+      if (response.ok) {
+        setOrderedProperties(await response.json());
+      }
+    } catch (refreshError) {
+      console.error("Ranking refresh error:", refreshError);
+    }
+
+  } finally {
+    setSavingRanking(false);
+    setDraggedId(null);
+  }
+};
+
+// Pin / unpin
+const handleDashboardPin = async (propertyId) => {
+  if (savingRanking) return;
+
+  const next = orderedProperties.map((property) => ({
+    ...property,
+  }));
+
+  const index = next.findIndex(
+    (property) => property._id === propertyId
+  );
+
+  if (index === -1) return;
+
+  const [property] = next.splice(index, 1);
+
+  property.isPinned = !property.isPinned;
+
+  if (property.isPinned) {
+    const firstUnpinned = next.findIndex(
+      (item) => !item.isPinned
+    );
+
+    const insertIndex =
+      firstUnpinned === -1 ? next.length : firstUnpinned;
+
+    next.splice(insertIndex, 0, property);
+  } else {
+    const firstUnpinned = next.findIndex(
+      (item) => !item.isPinned
+    );
+
+    const insertIndex =
+      firstUnpinned === -1 ? next.length : firstUnpinned;
+
+    next.splice(insertIndex, 0, property);
+  }
+
+  await saveDashboardRanking(next);
+};
+
+// Drag start
+const handleDashboardDragStart = (event, propertyId) => {
+  if (savingRanking) {
+    event.preventDefault();
+    return;
+  }
+
+  setDraggedId(propertyId);
+  event.dataTransfer.effectAllowed = "move";
+  event.dataTransfer.setData("text/plain", propertyId);
+};
+
+// Drop onto another property
+const handleDashboardDrop = async (event, targetId) => {
+  event.preventDefault();
+  event.stopPropagation();
+
+  if (savingRanking) return;
+
+  const sourceId =
+    draggedId || event.dataTransfer.getData("text/plain");
+
+  if (!sourceId || sourceId === targetId) {
+    setDraggedId(null);
+    return;
+  }
+
+  const next = orderedProperties.map((property) => ({
+    ...property,
+  }));
+
+  const sourceIndex = next.findIndex(
+    (property) => property._id === sourceId
+  );
+
+  if (sourceIndex === -1) return;
+
+  const [movingProperty] = next.splice(sourceIndex, 1);
+
+  const targetIndex = next.findIndex(
+    (property) => property._id === targetId
+  );
+
+  if (targetIndex === -1) return;
+
+  movingProperty.isPinned = Boolean(
+    next[targetIndex].isPinned
+  );
+
+  next.splice(targetIndex, 0, movingProperty);
+
+  await saveDashboardRanking(next);
+};
+
+// Drop into a section
+const handleDashboardSectionDrop = async (event, shouldBePinned) => {
+  event.preventDefault();
+
+  if (savingRanking) return;
+
+  const sourceId =
+    draggedId || event.dataTransfer.getData("text/plain");
+
+  if (!sourceId) return;
+
+  const next = orderedProperties.map((property) => ({
+    ...property,
+  }));
+
+  const sourceIndex = next.findIndex(
+    (property) => property._id === sourceId
+  );
+
+  if (sourceIndex === -1) return;
+
+  const [movingProperty] = next.splice(sourceIndex, 1);
+
+  movingProperty.isPinned = shouldBePinned;
+
+  if (shouldBePinned) {
+    const firstUnpinned = next.findIndex(
+      (property) => !property.isPinned
+    );
+
+    const insertIndex =
+      firstUnpinned === -1 ? next.length : firstUnpinned;
+
+    next.splice(insertIndex, 0, movingProperty);
+  } else {
+    next.push(movingProperty);
+  }
+
+  await saveDashboardRanking(next);
+};
 
   // Property statistics
   const totalProperties = properties.length;
@@ -255,107 +456,239 @@ export default function Dashboard() {
         {/* DASHBOARD GRID */}
         <section className="admin-dashboard-grid">
           {/* RECENT PROPERTIES */}
-          <div className="admin-recent-properties">
-            <div className="admin-section-header">
-              <div>
-                <span className="admin-section-label">CATALOGUE</span>
-                <h2>Propriétés récentes</h2>
-              </div>
+          
+{/* PROPERTY RANKING */}
 
-              <Link to="/admin/properties" className="admin-section-link">
-                Voir tout <FaArrowRight />
-              </Link>
-            </div>
+<div className="admin-recent-properties">
 
-            <div className="admin-property-list">
-              {properties.length === 0 ? (
-                <p>Aucune propriété disponible.</p>
+  <div className="admin-section-header">
+    <div>
+      <span className="admin-section-label">CATALOGUE</span>
+      <h2>Classement des propriétés</h2>
+      <p>Épinglez et réorganisez vos biens immobiliers.</p>
+    </div>
+
+    <Link to="/admin/properties" className="admin-section-link">
+      Gestion complète <FaArrowRight />
+    </Link>
+  </div>
+
+  {savingRanking && (
+    <p className="dashboard-ranking-feedback">
+      Enregistrement du classement...
+    </p>
+  )}
+
+  {rankingError && (
+    <p className="dashboard-ranking-error" role="alert">
+      {rankingError}
+    </p>
+  )}
+
+  {/* PINNED PROPERTIES */}
+
+  <div
+    className="dashboard-ranking-group"
+    onDragOver={(event) => event.preventDefault()}
+    onDrop={(event) =>
+      handleDashboardSectionDrop(event, true)
+    }
+  >
+    <div className="dashboard-ranking-heading">
+      <h3><FaThumbtack /> Propriétés prioritaires</h3>
+      <span>
+        {orderedProperties.filter((p) => p.isPinned).length}
+      </span>
+    </div>
+
+    <div className="admin-property-list">
+
+      {orderedProperties
+        .filter((property) => property.isPinned)
+        .map((property) => (
+          <div
+            className={`admin-property-row ${
+              draggedId === property._id ? "dashboard-dragging" : ""
+            }`}
+            key={property._id}
+            draggable={!savingRanking}
+            onDragStart={(event) =>
+              handleDashboardDragStart(event, property._id)
+            }
+            onDragOver={(event) => event.preventDefault()}
+            onDrop={(event) =>
+              handleDashboardDrop(event, property._id)
+            }
+            onDragEnd={() => setDraggedId(null)}
+          >
+
+            <FaGripVertical className="dashboard-drag-icon" />
+
+            <div className="admin-property-image">
+              {property.images?.length > 0 ? (
+                <img
+                  src={resolvePropertyImage(property.images[0])}
+                  alt={property.title || "Propriété A2E"}
+                />
               ) : (
-                properties.slice(0, 5).map((property) => {
-                  const propertyImage =
-                    Array.isArray(property.images) && property.images.length > 0
-                      ? resolvePropertyImage(property.images[0])
-                      : null;
-
-                  return (
-                    <div className="admin-property-row" key={property._id}>
-                      <div className="admin-property-image">
-                        {propertyImage ? (
-                          <img
-                            src={propertyImage}
-                            alt={property.title || "Propriété A2E"}
-                          />
-                        ) : (
-                          <div
-                            style={{
-                              width: "100%",
-                              height: "100%",
-                              display: "flex",
-                              alignItems: "center",
-                              justifyContent: "center",
-                            }}
-                          >
-                            <FaHome />
-                          </div>
-                        )}
-                      </div>
-
-                      <div className="admin-property-info">
-                        <h3>{property.title}</h3>
-
-                        <div className="admin-property-location">
-                          <FaMapMarkerAlt />
-                          <span>{property.location}</span>
-                        </div>
-
-                        <div className="admin-property-meta">
-                          <span>
-                            <FaBed /> {property.bedrooms ?? 0}
-                          </span>
-                          <span>
-                            <FaBath /> {property.bathrooms ?? 0}
-                          </span>
-                          <span>
-                            <FaRulerCombined /> {property.surface ?? 0} m²
-                          </span>
-                        </div>
-
-                        <div className="admin-property-price">
-                          <small>PRIX</small>
-                          <strong>
-                            {Number(property.price || 0).toLocaleString(
-                              "fr-FR",
-                            )}{" "}
-                            MAD
-                          </strong>
-                        </div>
-                      </div>
-
-                      <div className="admin-property-status">
-                        <span
-                          className={
-                            property.status?.toLowerCase().includes("vendre")
-                              ? "for-sale"
-                              : "for-rent"
-                          }
-                        >
-                          {property.status || "Non précisé"}
-                        </span>
-                      </div>
-
-                      <Link
-                        to={`/admin/properties/${property._id}/edit`}
-                        className="admin-property-edit"
-                      >
-                        <FaEdit />
-                        <span>Modifier</span>
-                      </Link>
-                    </div>
-                  );
-                })
+                <FaHome />
               )}
             </div>
+
+            <div className="admin-property-info">
+              <h3>{property.title}</h3>
+
+              <div className="admin-property-location">
+                <FaMapMarkerAlt />
+                <span>{property.location}</span>
+              </div>
+
+              <div className="admin-property-meta">
+                <span><FaBed /> {property.bedrooms ?? 0}</span>
+                <span><FaBath /> {property.bathrooms ?? 0}</span>
+                <span><FaRulerCombined /> {property.surface ?? 0} m²</span>
+              </div>
+
+              <div className="admin-property-price">
+                <small>PRIX</small>
+                <strong>
+                  {Number(property.price || 0).toLocaleString("fr-FR")} MAD
+                </strong>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              className="dashboard-pin-button active"
+              disabled={savingRanking}
+              onClick={() => handleDashboardPin(property._id)}
+              title="Retirer la priorité"
+            >
+              <FaThumbtack />
+            </button>
+
+            <Link
+              to={`/admin/properties/${property._id}/edit`}
+              className="admin-property-edit"
+            >
+              <FaEdit />
+            </Link>
+
           </div>
+        ))}
+
+      {orderedProperties.filter((p) => p.isPinned).length === 0 && (
+        <p className="dashboard-ranking-empty">
+          Glissez un bien ici ou épinglez une propriété.
+        </p>
+      )}
+
+    </div>
+  </div>
+
+  {/* NORMAL PROPERTIES */}
+
+  <div
+    className="dashboard-ranking-group"
+    onDragOver={(event) => event.preventDefault()}
+    onDrop={(event) =>
+      handleDashboardSectionDrop(event, false)
+    }
+  >
+    <div className="dashboard-ranking-heading">
+      <h3><FaBuilding /> Autres propriétés</h3>
+      <span>
+        {orderedProperties.filter((p) => !p.isPinned).length}
+      </span>
+    </div>
+
+    <div className="admin-property-list">
+
+      {orderedProperties
+        .filter((property) => !property.isPinned)
+        .map((property) => (
+          <div
+            className={`admin-property-row ${
+              draggedId === property._id ? "dashboard-dragging" : ""
+            }`}
+            key={property._id}
+            draggable={!savingRanking}
+            onDragStart={(event) =>
+              handleDashboardDragStart(event, property._id)
+            }
+            onDragOver={(event) => event.preventDefault()}
+            onDrop={(event) =>
+              handleDashboardDrop(event, property._id)
+            }
+            onDragEnd={() => setDraggedId(null)}
+          >
+
+            <FaGripVertical className="dashboard-drag-icon" />
+
+            <div className="admin-property-image">
+              {property.images?.length > 0 ? (
+                <img
+                  src={resolvePropertyImage(property.images[0])}
+                  alt={property.title || "Propriété A2E"}
+                />
+              ) : (
+                <FaHome />
+              )}
+            </div>
+
+            <div className="admin-property-info">
+              <h3>{property.title}</h3>
+
+              <div className="admin-property-location">
+                <FaMapMarkerAlt />
+                <span>{property.location}</span>
+              </div>
+
+              <div className="admin-property-meta">
+                <span><FaBed /> {property.bedrooms ?? 0}</span>
+                <span><FaBath /> {property.bathrooms ?? 0}</span>
+                <span><FaRulerCombined /> {property.surface ?? 0} m²</span>
+              </div>
+
+              <div className="admin-property-price">
+                <small>PRIX</small>
+                <strong>
+                  {Number(property.price || 0).toLocaleString("fr-FR")} MAD
+                </strong>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              className="dashboard-pin-button"
+              disabled={savingRanking}
+              onClick={() => handleDashboardPin(property._id)}
+              title="Épingler cette propriété"
+            >
+              <FaThumbtack />
+            </button>
+
+            <Link
+              to={`/admin/properties/${property._id}/edit`}
+              className="admin-property-edit"
+            >
+              <FaEdit />
+            </Link>
+
+          </div>
+        ))}
+
+      {orderedProperties.filter((p) => !p.isPinned).length === 0 && (
+        <p className="dashboard-ranking-empty">
+          Toutes les propriétés sont prioritaires.
+        </p>
+      )}
+
+    </div>
+  </div>
+
+</div>
+
 
           {/* QUICK ACTIONS */}
           <div className="admin-quick-actions">

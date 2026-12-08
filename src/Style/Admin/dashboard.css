@@ -1055,6 +1055,130 @@
   color: #9a835b;
 }
 
+/* ========================================
+   DASHBOARD PROPERTY RANKING
+======================================== */
+
+.dashboard-ranking-group {
+  margin-top: 25px;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid #e9e5dc;
+  border-radius: 10px;
+  min-height: 90px;
+}
+
+.dashboard-ranking-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.dashboard-ranking-heading h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: #292620;
+  font-size: 15px;
+}
+
+.dashboard-ranking-heading h3 svg {
+  color: #b18a45;
+}
+
+.dashboard-ranking-heading > span {
+  min-width: 28px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #f2eee6;
+  color: #8b6a35;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dashboard-ranking-group .admin-property-row {
+  cursor: grab;
+}
+
+.dashboard-ranking-group .admin-property-row:active {
+  cursor: grabbing;
+}
+
+.dashboard-dragging {
+  opacity: 0.4;
+}
+
+.dashboard-drag-icon {
+  flex-shrink: 0;
+  color: #999;
+  cursor: grab;
+}
+
+.dashboard-pin-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 1px solid #ded8ce;
+  border-radius: 6px;
+  background: #fff;
+  color: #777;
+  cursor: pointer;
+}
+
+.dashboard-pin-button:hover,
+.dashboard-pin-button.active {
+  border-color: #b18a45;
+  background: #f5f0e6;
+  color: #8b6a35;
+}
+
+.dashboard-pin-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dashboard-ranking-empty {
+  padding: 20px 10px;
+  border: 1px dashed #d8d1c5;
+  border-radius: 7px;
+  color: #888;
+  text-align: center;
+  font-size: 13px;
+}
+
+.dashboard-ranking-feedback,
+.dashboard-ranking-error {
+  padding: 11px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.dashboard-ranking-feedback {
+  background: #f5f0e6;
+  color: #8b6a35;
+}
+
+.dashboard-ranking-error {
+  background: #fff3f0;
+  color: #a4473c;
+}
+
+@media (max-width: 650px) {
+  .dashboard-ranking-group {
+    padding: 12px;
+  }
+
+  .dashboard-ranking-group .admin-property-row {
+    flex-wrap: wrap;
+  }
+}
+
 @media (max-width: 760px) {
   .admin-projects-grid {
     grid-template-columns: 1fr;
