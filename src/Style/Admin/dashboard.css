@@ -1164,33 +1164,53 @@
    ========================================================= */
 
 .dashboard-pin-button,
-.admin-property-edit {
-    width: 32px;
-    height: 32px;
-    padding: 0;
-    justify-self: center;
-    align-self: center;
-}
+    .admin-property-edit {
+        box-sizing: border-box;
+        width: 32px !important;
+        min-width: 32px !important;
+        max-width: 32px;
+        height: 32px !important;
+        min-height: 32px;
+        max-height: 32px;
+        padding: 0 !important;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        justify-self: center;
+        border: 1px solid #ded8ce;
+        border-radius: 5px;
+        background: #fff;
+        line-height: 1;
+    }
 
-/* Pin and edit buttons occupy the same right column */
+    .dashboard-pin-button {
+        grid-column: 3;
+        grid-row: 1;
+        align-self: start;
+    }
 
-.dashboard-pin-button {
-    grid-column: 3;
-    grid-row: 1;
-    align-self: start;
-}
+    .admin-property-edit {
+        grid-column: 3;
+        grid-row: 1;
+        align-self: end;
+        font-size: 0 !important;
+        gap: 0;
+    }
 
-.admin-property-edit {
-    grid-column: 3;
-    grid-row: 1;
-    align-self: end;
-    font-size: 0;
-}
+    .dashboard-pin-button svg,
+    .admin-property-edit svg {
+        width: 14px;
+        height: 14px;
+        min-width: 14px;
+        font-size: 14px;
+        display: block;
+        flex-shrink: 0;
+    }
 
-/* Keep only the edit icon */
-
-.admin-property-edit span {
-    display: none;
+    .admin-property-edit span {
+        display: none !important;
+    }
 }
 
 .admin-property-edit svg {
