@@ -1166,7 +1166,6 @@
 .dashboard-pin-button,
 .admin-property-edit {
     width: 32px;
-    min-width: 32px;
     height: 32px;
     padding: 0;
     justify-self: center;
