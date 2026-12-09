@@ -1164,7 +1164,7 @@
    ========================================================= */
 
 .dashboard-pin-button,
-    .admin-property-edit {
+.admin-property-edit {
         box-sizing: border-box;
         width: 32px !important;
         min-width: 32px !important;
@@ -1211,7 +1211,6 @@
     .admin-property-edit span {
         display: none !important;
     }
-}
 
 .admin-property-edit svg {
     width: 14px;
