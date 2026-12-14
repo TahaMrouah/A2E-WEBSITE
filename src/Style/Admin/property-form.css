@@ -411,89 +411,202 @@
 
 
 /* ============================================================
-   IMAGE PREVIEWS
+   IMAGE PREVIEWS + IMAGE MANAGER
+   Matches the current PropertyForm.jsx markup
 ============================================================ */
 
 .property-image-preview-grid {
     display: grid;
-
-    grid-template-columns:
-        repeat(4, minmax(0, 1fr));
-
-    gap: 15px;
-
-    margin-top: 20px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 22px;
+    align-items: start;
 }
 
 .property-image-preview {
-    position: relative;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+    overflow: visible;
+    aspect-ratio: auto;
+    background: #fff;
+    border: 1px solid rgba(41, 38, 32, 0.12);
+    border-radius: 5px;
+    box-sizing: border-box;
+}
 
+.property-image-preview.is-main-image {
+    border: 2px solid #b08b3e;
+    padding: 9px;
+}
+
+.property-image-preview > img {
+    display: block;
+    width: 100%;
+    height: auto;
     aspect-ratio: 4 / 3;
-
-    overflow: hidden;
-
+    object-fit: cover;
     border-radius: 3px;
-
     background: #e9e4da;
 }
 
-.property-image-preview img {
+.property-main-image-badge {
+    position: static;
+    z-index: auto;
+    display: flex;
+    align-items: center;
+    gap: 7px;
     width: 100%;
-    height: 100%;
-
-    display: block;
-
-    object-fit: cover;
+    box-sizing: border-box;
+    padding: 9px 10px;
+    border-radius: 3px;
+    background: #f5efe2;
+    color: #80652f;
+    font-size: 11px;
+    font-weight: 700;
 }
 
-.property-main-image-badge {
-    position: absolute;
+.property-image-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    padding: 0;
+    background: transparent;
+    box-sizing: border-box;
+}
 
-    left: 10px;
-    bottom: 10px;
+.property-image-order {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
 
-    padding: 6px 9px;
+.property-image-order button {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid #ddd5c7;
+    border-radius: 3px;
+    background: #fff;
+    color: #292620;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
 
+.property-image-order button:hover:not(:disabled) {
+    border-color: #292620;
     background: #292620;
-    color: #f6f2ea;
+    color: #fff;
+}
 
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
+.property-image-order button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.property-set-main {
+    flex: 1 1 125px;
+    min-height: 32px;
+    padding: 7px 9px;
+    border: 1px solid #b08b3e;
+    border-radius: 3px;
+    background: transparent;
+    color: #80652f;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.property-set-main:hover {
+    background: #b08b3e;
+    color: #fff;
 }
 
 .property-remove-image {
-    position: absolute;
-
-    top: 10px;
-    right: 10px;
-
+    position: static;
+    flex: 0 0 32px;
     width: 32px;
     height: 32px;
-
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-
+    padding: 0;
     border: 0;
-    border-radius: 50%;
-
-    background: rgba(41, 38, 32, 0.9);
-    color: #fff;
-
+    border-radius: 3px;
+    background: #f8eeee;
+    color: #963e3e;
+    font-size: 13px;
     cursor: pointer;
-
-    font-size: 12px;
-
-    transition:
-        background 0.25s ease,
-        transform 0.25s ease;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
 .property-remove-image:hover {
-    background: #8a3d3d;
-    transform: scale(1.05);
+    background: #963e3e;
+    color: #fff;
+}
+
+@media (max-width: 1100px) {
+    .property-image-preview-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+    .property-image-preview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .property-image-preview-grid {
+        gap: 10px;
+    }
+
+    .property-image-preview {
+        gap: 8px;
+        padding: 7px;
+    }
+
+    .property-image-preview.is-main-image {
+        padding: 6px;
+    }
+
+    .property-image-controls {
+        justify-content: flex-start;
+        gap: 6px;
+    }
+
+    .property-set-main {
+        flex-basis: 100%;
+        order: 1;
+        font-size: 10px;
+    }
+
+    .property-image-order {
+        flex: 1;
+    }
+
+    .property-remove-image {
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 360px) {
+    .property-image-preview-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 
@@ -1015,89 +1128,6 @@
 
 
 /* ============================================================
-   IMAGE MANAGEMENT CONTROLS
-============================================================ */
-
-.property-image-preview {
-    position: relative;
-    overflow: hidden;
-}
-
-.property-main-image-badge {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    z-index: 2;
-    padding: 7px 11px;
-    background: #b3945a;
-    color: white;
-    font-size: 11px;
-    font-weight: 700;
-    border-radius: 4px;
-}
-
-.property-image-controls {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 10px;
-    background: #f7f4ee;
-}
-
-.property-set-main {
-    border: 1px solid #b3945a;
-    background: transparent;
-    color: #8a7043;
-    padding: 7px 9px;
-    border-radius: 4px;
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.property-set-main:hover {
-    background: #b3945a;
-    color: white;
-}
-
-.property-image-order {
-    display: flex;
-    gap: 5px;
-}
-
-.property-image-order button {
-    width: 30px;
-    height: 30px;
-    border: 1px solid #ddd5c7;
-    background: white;
-    color: #292620;
-    border-radius: 4px;
-    font-size: 18px;
-    cursor: pointer;
-}
-
-.property-image-order button:disabled {
-    opacity: 0.3;
-    cursor: not-allowed;
-}
-
-.property-image-order button:not(:disabled):hover {
-    background: #292620;
-    color: white;
-}
-
-@media (max-width: 480px) {
-    .property-image-controls {
-        flex-wrap: wrap;
-    }
-
-    .property-set-main {
-        flex: 1;
-    }
-}
-
-/* ============================================================
    LARGE TABLETS
 ============================================================ */
 
@@ -1237,23 +1267,6 @@
         grid-template-columns: 1fr 1fr;
 
         gap: 8px;
-    }
-
-    .property-main-image-badge {
-        left: 6px;
-        bottom: 6px;
-
-        padding: 5px 7px;
-
-        font-size: 7px;
-    }
-
-    .property-remove-image {
-        top: 6px;
-        right: 6px;
-
-        width: 28px;
-        height: 28px;
     }
 
     .characteristic-editor {
