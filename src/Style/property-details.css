@@ -965,6 +965,8 @@
 .property-description,
 .property-characteristics,
 .property-features {
+    white-space: pre-line;
+    line-height: 1.8;
     margin-bottom: 65px;
 }
 
