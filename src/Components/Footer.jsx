@@ -85,11 +85,7 @@ function Footer() {
             <Link to="/contact">
               Contact
             </Link> 
-            <Link
-              to="/admin/login"
-            >AD
-              {/* invisible, just needs to be clickable */}
-            </Link>
+            
 
           </MDBCol>
 
