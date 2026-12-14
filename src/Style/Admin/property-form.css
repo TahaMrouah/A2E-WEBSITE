@@ -1,0 +1,1137 @@
+
+/* ============================================================
+   A2E IMMOBILIER
+   PROPERTY FORM — COMPLETE STYLESHEET
+============================================================ */
+
+.property-form-page,
+.property-form-page * {
+    box-sizing: border-box;
+}
+
+.property-form-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 40px 55px 80px;
+    background: #f6f2ea;
+    color: #292620;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ============================================================
+   HEADER
+============================================================ */
+
+.property-form-header {
+    max-width: 1400px;
+    margin: 0 auto 35px;
+    padding-bottom: 30px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    border-bottom: 1px solid rgba(41, 38, 32, 0.15);
+}
+
+.property-form-header-left {
+    display: flex;
+    align-items: flex-end;
+    gap: 35px;
+}
+
+.property-form-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #292620;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.25s ease;
+}
+
+.property-form-back:hover {
+    color: #b08b3e;
+}
+
+.property-form-back svg {
+    font-size: 12px;
+}
+
+.property-form-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #b08b3e;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+}
+
+.property-form-header h1 {
+    margin: 0;
+    color: #292620;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.property-form-save-top {
+    min-width: 170px;
+    min-height: 48px;
+    padding: 14px 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid #292620;
+    border-radius: 2px;
+    background: #292620;
+    color: #f6f2ea;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: 0.25s ease;
+}
+
+.property-form-save-top:hover:not(:disabled) {
+    background: #b08b3e;
+    border-color: #b08b3e;
+    color: #292620;
+    transform: translateY(-2px);
+}
+
+.property-form-save-top:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ============================================================
+   ERROR
+============================================================ */
+
+.property-form-error {
+    max-width: 1400px;
+    margin: 0 auto 25px;
+    padding: 15px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border: 1px solid rgba(150, 60, 60, 0.25);
+    background: rgba(150, 60, 60, 0.06);
+    color: #8a3d3d;
+    font-size: 13px;
+}
+
+.property-form-error button {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+/* ============================================================
+   MAIN FORM
+============================================================ */
+
+.property-form {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.property-form-section {
+    margin-bottom: 30px;
+    padding: 35px;
+    background: #fffdf9;
+    border: 1px solid rgba(41, 38, 32, 0.1);
+    border-radius: 4px;
+    box-shadow: 0 8px 30px rgba(41, 38, 32, 0.04);
+}
+
+/* ============================================================
+   SECTION HEADINGS
+============================================================ */
+
+.property-form-section-heading {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
+    border-bottom: 1px solid rgba(41, 38, 32, 0.1);
+}
+
+.property-form-section-heading > div {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.property-form-section-heading > div > span {
+    color: #b08b3e;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.property-form-section-heading h2 {
+    margin: 0;
+    color: #292620;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.property-form-section-heading p {
+    margin: 0;
+    color: #777067;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ============================================================
+   FORM GRID
+============================================================ */
+
+.property-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.form-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-field-full {
+    grid-column: 1 / -1;
+}
+
+.form-field label {
+    color: #4e4941;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 14px 15px;
+    border: 1px solid rgba(41, 38, 32, 0.16);
+    border-radius: 2px;
+    background: #fff;
+    color: #292620;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.form-field input,
+.form-field select {
+    height: 48px;
+}
+
+.form-field textarea {
+    min-height: 170px;
+    resize: vertical;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    border-color: #b08b3e;
+    background: #fffdf9;
+    box-shadow: 0 0 0 3px rgba(176, 139, 62, 0.1);
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+    color: #aaa39a;
+}
+
+/* ============================================================
+   IMAGE UPLOAD
+============================================================ */
+
+.property-file-input {
+    display: none;
+}
+
+.property-upload-box {
+    width: 100%;
+    min-height: 190px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: 1px dashed rgba(41, 38, 32, 0.3);
+    border-radius: 3px;
+    background: #faf7f0;
+    color: #292620;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.25s ease;
+}
+
+.property-upload-box:hover {
+    border-color: #b08b3e;
+    background: #f5efe2;
+    transform: translateY(-2px);
+}
+
+.property-upload-icon {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #292620;
+    color: #c9a24a;
+    font-size: 20px;
+}
+
+.property-upload-box strong {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.property-upload-box > span:last-child {
+    color: #817a71;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ============================================================
+   IMAGE MANAGER
+   Matches the actual PropertyForm.jsx classes
+============================================================ */
+
+.property-image-preview-grid {
+    width: 100%;
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+}
+
+.property-image-card {
+    min-width: 0;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(41, 38, 32, 0.13);
+    border-radius: 5px;
+    background: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.property-image-card:hover {
+    box-shadow: 0 5px 18px rgba(41, 38, 32, 0.08);
+}
+
+.property-image-card.is-main-image {
+    border: 2px solid #b08b3e;
+    padding: 9px;
+}
+
+.property-image-thumb {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 3px;
+    background: #e9e4da;
+}
+
+.property-image-thumb img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.property-image-card:hover .property-image-thumb img {
+    transform: scale(1.035);
+}
+
+.property-image-cover-label {
+    min-height: 32px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border-radius: 3px;
+    background: #f5efe2;
+    color: #80652f;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.property-image-cover-label svg {
+    flex-shrink: 0;
+    font-size: 11px;
+}
+
+/* Controls */
+
+.property-image-card-controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 32px;
+    grid-template-areas:
+        "order delete"
+        "cover cover";
+    gap: 8px;
+    align-items: center;
+}
+
+.property-image-order {
+    grid-area: order;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.property-image-order button {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #ddd5c7;
+    border-radius: 3px;
+    background: #fff;
+    color: #292620;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.property-image-order button:hover:not(:disabled) {
+    border-color: #292620;
+    background: #292620;
+    color: #fff;
+}
+
+.property-image-order button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.property-image-order span {
+    min-width: 22px;
+    text-align: center;
+    color: #716a61;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.property-image-set-cover {
+    grid-area: cover;
+    width: 100%;
+    min-height: 34px;
+    padding: 7px 8px;
+    border: 1px solid #b08b3e;
+    border-radius: 3px;
+    background: transparent;
+    color: #80652f;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.property-image-set-cover:hover {
+    background: #b08b3e;
+    color: #fff;
+}
+
+.property-image-delete-button {
+    grid-area: delete;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 3px;
+    background: #f8eeee;
+    color: #963e3e;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.property-image-delete-button:hover {
+    background: #963e3e;
+    color: #fff;
+}
+
+/* ============================================================
+   CHARACTERISTICS INFO
+============================================================ */
+
+.characteristics-info {
+    margin-bottom: 20px;
+    padding: 14px 16px;
+    border-left: 3px solid #b08b3e;
+    background: #faf7f0;
+    color: #716a61;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* ============================================================
+   CHARACTERISTICS
+============================================================ */
+
+.characteristics-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.characteristic-editor {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid rgba(41, 38, 32, 0.12);
+    border-radius: 3px;
+    background: #fff;
+}
+
+.characteristic-editor-top {
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.characteristic-editor-top strong {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.characteristic-delete {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 0;
+    background: transparent;
+    color: #8a3d3d;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.characteristic-delete:hover {
+    text-decoration: underline;
+}
+
+/* ============================================================
+   CHARACTERISTIC ICON PICKER
+============================================================ */
+
+.characteristic-icon-section {
+    margin-bottom: 25px;
+}
+
+.characteristic-icon-section > label {
+    display: block;
+    margin-bottom: 12px;
+    color: #4e4941;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.characteristic-icon-grid {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.characteristic-icon-button {
+    min-width: 0;
+    min-height: 70px;
+    padding: 8px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid rgba(41, 38, 32, 0.12);
+    border-radius: 3px;
+    background: #faf8f4;
+    color: #625c54;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.characteristic-icon-button:hover {
+    border-color: #b08b3e;
+    color: #292620;
+    transform: translateY(-2px);
+}
+
+.characteristic-icon-button.selected {
+    border-color: #b08b3e;
+    background: #292620;
+    color: #c9a24a;
+}
+
+.characteristic-icon-button svg {
+    font-size: 18px;
+}
+
+.characteristic-icon-button span {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 8px;
+    font-weight: 600;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ============================================================
+   CHARACTERISTIC FIELDS
+============================================================ */
+
+.characteristic-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 230px;
+    gap: 18px;
+    align-items: end;
+}
+
+/* ============================================================
+   CHARACTERISTIC LIVE PREVIEW
+============================================================ */
+
+.characteristic-live-preview {
+    min-width: 0;
+    min-height: 68px;
+    padding: 10px 13px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid rgba(41, 38, 32, 0.1);
+    background: #faf7f0;
+}
+
+.characteristic-live-preview > span {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #292620;
+    color: #c9a24a;
+}
+
+.characteristic-live-preview > span svg {
+    font-size: 14px;
+}
+
+.characteristic-live-preview > div {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.characteristic-live-preview small {
+    color: #918a80;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.characteristic-live-preview strong {
+    overflow: hidden;
+    color: #292620;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.characteristic-live-preview b {
+    color: #b08b3e;
+    font-size: 13px;
+}
+
+/* ============================================================
+   ADD CHARACTERISTIC
+============================================================ */
+
+.add-characteristic-button {
+    margin-top: 22px;
+    padding: 13px 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: 1px solid #292620;
+    border-radius: 2px;
+    background: transparent;
+    color: #292620;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    transition: 0.25s ease;
+}
+
+.add-characteristic-button:hover {
+    border-color: #b08b3e;
+    background: #b08b3e;
+    color: #292620;
+}
+
+/* ============================================================
+   FEATURES
+============================================================ */
+
+.feature-add-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+}
+
+.feature-add-row input {
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    padding: 0 15px;
+    border: 1px solid rgba(41, 38, 32, 0.16);
+    border-radius: 2px;
+    background: #fff;
+    color: #292620;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.feature-add-row input:focus {
+    border-color: #b08b3e;
+    box-shadow: 0 0 0 3px rgba(176, 139, 62, 0.1);
+}
+
+.feature-add-row button {
+    min-width: 120px;
+    padding: 0 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid #292620;
+    border-radius: 2px;
+    background: #292620;
+    color: #f6f2ea;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: 0.25s ease;
+}
+
+.feature-add-row button:hover {
+    border-color: #b08b3e;
+    background: #b08b3e;
+    color: #292620;
+}
+
+.features-editor-list {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.feature-editor-item {
+    min-height: 45px;
+    padding: 7px 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid rgba(41, 38, 32, 0.09);
+    background: #faf7f0;
+}
+
+.feature-editor-item > span {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #292620;
+    color: #c9a24a;
+    font-size: 10px;
+}
+
+.feature-editor-item p {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    color: #4f4a43;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.feature-editor-item button {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    color: #8a3d3d;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* ============================================================
+   BOTTOM ACTIONS
+============================================================ */
+
+.property-form-bottom-actions {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.property-form-cancel,
+.property-form-submit {
+    min-height: 48px;
+    padding: 0 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border-radius: 2px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    transition: 0.25s ease;
+}
+
+.property-form-cancel {
+    border: 1px solid rgba(41, 38, 32, 0.25);
+    background: transparent;
+    color: #292620;
+}
+
+.property-form-cancel:hover {
+    border-color: #292620;
+    background: #292620;
+    color: #f6f2ea;
+}
+
+.property-form-submit {
+    min-width: 210px;
+    border: 1px solid #292620;
+    background: #292620;
+    color: #f6f2ea;
+}
+
+.property-form-submit:hover:not(:disabled) {
+    border-color: #b08b3e;
+    background: #b08b3e;
+    color: #292620;
+}
+
+.property-form-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ============================================================
+   LARGE TABLETS
+============================================================ */
+
+@media (max-width: 1100px) {
+    .property-form-page {
+        padding: 35px 30px 60px;
+    }
+
+    .property-image-preview-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .characteristic-icon-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .characteristic-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .characteristic-live-preview {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ============================================================
+   TABLET
+============================================================ */
+
+@media (max-width: 800px) {
+    .property-form-page {
+        padding: 25px 20px 50px;
+    }
+
+    .property-form-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .property-form-header-left {
+        width: 100%;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .property-form-save-top {
+        width: 100%;
+    }
+
+    .property-form-section {
+        padding: 25px 20px;
+    }
+
+    .property-form-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .property-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-field-full {
+        grid-column: auto;
+    }
+
+    .property-image-preview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .characteristic-icon-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .characteristic-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .characteristic-live-preview {
+        grid-column: auto;
+    }
+}
+
+/* ============================================================
+   MOBILE
+============================================================ */
+
+@media (max-width: 520px) {
+    .property-form-page {
+        padding: 20px 12px 40px;
+    }
+
+    .property-form-header {
+        margin-bottom: 25px;
+        padding-bottom: 20px;
+    }
+
+    .property-form-header h1 {
+        font-size: 32px;
+    }
+
+    .property-form-section {
+        margin-bottom: 18px;
+        padding: 20px 15px;
+    }
+
+    .property-form-section-heading {
+        margin-bottom: 22px;
+    }
+
+    .property-form-section-heading h2 {
+        font-size: 21px;
+    }
+
+    .property-upload-box {
+        min-height: 160px;
+        padding: 20px 12px;
+    }
+
+    .property-image-preview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .property-image-card {
+        padding: 7px;
+        gap: 8px;
+    }
+
+    .property-image-card.is-main-image {
+        padding: 6px;
+    }
+
+    .property-image-card-controls {
+        gap: 6px;
+    }
+
+    .property-image-order {
+        gap: 3px;
+    }
+
+    .property-image-order button {
+        width: 27px;
+        height: 28px;
+    }
+
+    .property-image-order span {
+        min-width: 16px;
+        font-size: 10px;
+    }
+
+    .property-image-set-cover {
+        min-height: 32px;
+        padding: 6px 4px;
+        font-size: 9px;
+    }
+
+    .property-image-delete-button {
+        width: 28px;
+        height: 28px;
+    }
+
+    .characteristic-editor {
+        padding: 15px;
+    }
+
+    .characteristic-editor-top {
+        align-items: flex-start;
+    }
+
+    .characteristic-icon-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .characteristic-icon-button {
+        min-height: 60px;
+    }
+
+    .characteristic-icon-button span {
+        font-size: 7px;
+    }
+
+    .feature-add-row {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-add-row button {
+        min-height: 45px;
+    }
+
+    .property-form-bottom-actions {
+        flex-direction: column-reverse;
+    }
+
+    .property-form-cancel,
+    .property-form-submit {
+        width: 100%;
+    }
+}
+
+/* ============================================================
+   SMALL MOBILE
+============================================================ */
+
+@media (max-width: 360px) {
+    .property-form-page {
+        padding-right: 9px;
+        padding-left: 9px;
+    }
+
+    .property-form-section {
+        padding: 17px 11px;
+    }
+
+    .property-image-preview-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .property-image-card {
+        padding: 9px;
+    }
+
+    .property-image-card.is-main-image {
+        padding: 8px;
+    }
+
+    .characteristic-icon-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .property-form-section-heading h2 {
+        font-size: 19px;
+    }
+}
