@@ -1015,6 +1015,89 @@
 
 
 /* ============================================================
+   IMAGE MANAGEMENT CONTROLS
+============================================================ */
+
+.property-image-preview {
+    position: relative;
+    overflow: hidden;
+}
+
+.property-main-image-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+    padding: 7px 11px;
+    background: #b3945a;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 4px;
+}
+
+.property-image-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px;
+    background: #f7f4ee;
+}
+
+.property-set-main {
+    border: 1px solid #b3945a;
+    background: transparent;
+    color: #8a7043;
+    padding: 7px 9px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.property-set-main:hover {
+    background: #b3945a;
+    color: white;
+}
+
+.property-image-order {
+    display: flex;
+    gap: 5px;
+}
+
+.property-image-order button {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #ddd5c7;
+    background: white;
+    color: #292620;
+    border-radius: 4px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.property-image-order button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.property-image-order button:not(:disabled):hover {
+    background: #292620;
+    color: white;
+}
+
+@media (max-width: 480px) {
+    .property-image-controls {
+        flex-wrap: wrap;
+    }
+
+    .property-set-main {
+        flex: 1;
+    }
+}
+
+/* ============================================================
    LARGE TABLETS
 ============================================================ */
 

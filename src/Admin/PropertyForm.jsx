@@ -431,6 +431,7 @@ function PropertyForm() {
 
 
     /* ========================================================
+
        REMOVE IMAGE
     ======================================================== */
 
@@ -444,6 +445,40 @@ function PropertyForm() {
             ),
         }));
     };
+
+/* ============================================================
+   REORDER IMAGES
+============================================================ */
+
+const moveImage = (fromIndex, toIndex) => {
+    setFormData((previous) => {
+        if (
+            toIndex < 0 ||
+            toIndex >= previous.images.length
+        ) {
+            return previous;
+        }
+
+        const images = [...previous.images];
+
+        const [selectedImage] = images.splice(fromIndex, 1);
+
+        images.splice(toIndex, 0, selectedImage);
+
+        return {
+            ...previous,
+            images,
+        };
+    });
+};
+
+/* ============================================================
+   SET MAIN / COVER IMAGE
+============================================================ */
+
+const setMainImage = (index) => {
+    moveImage(index, 0);
+};
 
 
     /* ========================================================
@@ -1230,52 +1265,82 @@ function PropertyForm() {
                     </button>
 
 
-                    {formData.images.length > 0 && (
+                   
+{formData.images.length > 0 && (
+    <div className="property-image-preview-grid">
 
-                        <div className="property-image-preview-grid">
+        {formData.images.map((image, index) => (
 
-                            {formData.images.map(
-                                (image, index) => (
+            <div
+                className={`property-image-preview ${
+                    index === 0 ? "is-main-image" : ""
+                }`}
+                key={`${image}-${index}`}
+            >
 
-                                    <div
-                                        className="property-image-preview"
-                                        key={`${image}-${index}`}
-                                    >
+                <img
+                    src={image}
+                    alt={`Aperçu ${index + 1}`}
+                />
 
-                                        <img
-                                            src={image}
-                                            alt={`Aperçu ${index + 1}`}
-                                        />
+                {index === 0 && (
+                    <span className="property-main-image-badge">
+                        ★ Photo de couverture
+                    </span>
+                )}
 
+                <div className="property-image-controls">
 
-                                        {index === 0 && (
-                                            <span className="property-main-image-badge">
-                                                Photo principale
-                                            </span>
-                                        )}
-
-
-                                        <button
-                                            type="button"
-                                            className="property-remove-image"
-                                            onClick={() =>
-                                                removeImage(
-                                                    index
-                                                )
-                                            }
-                                            aria-label="Supprimer la photo"
-                                        >
-                                            <FaTrash />
-                                        </button>
-
-                                    </div>
-
-                                )
-                            )}
-
-                        </div>
-
+                    {index !== 0 && (
+                        <button
+                            type="button"
+                            className="property-set-main"
+                            onClick={() => setMainImage(index)}
+                        >
+                            Définir en couverture
+                        </button>
                     )}
+
+                    <div className="property-image-order">
+
+                        <button
+                            type="button"
+                            onClick={() => moveImage(index, index - 1)}
+                            disabled={index === 0}
+                            title="Déplacer vers le haut"
+                        >
+                            ↑
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={() => moveImage(index, index + 1)}
+                            disabled={index === formData.images.length - 1}
+                            title="Déplacer vers le bas"
+                        >
+                            ↓
+                        </button>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        className="property-remove-image"
+                        onClick={() => removeImage(index)}
+                        aria-label="Supprimer la photo"
+                    >
+                        <FaTrash />
+                    </button>
+
+                </div>
+
+            </div>
+
+        ))}
+
+    </div>
+)}
+
 
                 </section>
 
