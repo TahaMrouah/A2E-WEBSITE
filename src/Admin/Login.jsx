@@ -348,6 +348,7 @@ console.log("OTP REQUIRED:", data.otpRequired);
                                     id="admin-email"
                                     type="email"
                                     value={email}
+                                    placeholder="Votre adresse e-mail"
                                     onChange={(event) =>
                                         setEmail(event.target.value)
                                     }
