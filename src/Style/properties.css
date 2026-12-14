@@ -978,6 +978,268 @@ LARGE TABLET
 }
 
 /* =========================================================
+   A2E IMMOBILIER — COMPACT PROPERTY CARDS
+   ========================================================= */
+
+/* DESKTOP: 3 CARDS PER ROW */
+
+.properties-page .properties-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+/* CARD */
+
+.properties-page .property-card {
+    border-radius: 9px;
+}
+
+/* SMALLER GALLERY */
+
+.properties-page .property-gallery {
+    height: 260px;
+}
+
+/* STATUS AND TYPE */
+
+.properties-page .property-status,
+.properties-page .property-type {
+    top: 12px;
+    padding: 6px 9px;
+    font-size: 0.55rem;
+}
+
+/* CONTENT */
+
+.properties-page .property-content {
+    padding: 20px 20px 21px;
+}
+
+/* LOCATION */
+
+.properties-page .property-location {
+    margin-bottom: 8px;
+    font-size: 0.68rem;
+}
+
+/* TITLE */
+
+.properties-page .property-content h3 {
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+    line-height: 1.3;
+}
+
+/* =========================================================
+   DESCRIPTION — SEE MORE
+   ========================================================= */
+
+.properties-page .property-description-wrapper {
+    margin-top: 5px;
+}
+
+.properties-page .property-description {
+    margin: 0;
+    color: #777168;
+    font-size: 0.77rem;
+    line-height: 1.65;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.properties-page .property-description.expanded {
+    display: block;
+    overflow: visible;
+}
+
+.properties-page .description-toggle {
+    display: inline-block;
+    margin-top: 7px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #a18450;
+    font-family: inherit;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.properties-page .description-toggle:hover {
+    color: #292620;
+    text-decoration: underline;
+}
+
+/* =========================================================
+   PROPERTY DETAILS
+   ========================================================= */
+
+.properties-page .property-details {
+    margin-top: 19px;
+    padding-top: 16px;
+}
+
+.properties-page .property-detail {
+    padding-left: 12px;
+    padding-right: 12px;
+    gap: 5px;
+}
+
+.properties-page .detail-icon {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+}
+
+.properties-page .property-detail small {
+    font-size: 0.54rem;
+}
+
+.properties-page .property-detail strong {
+    font-size: 0.9rem;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.properties-page .property-footer {
+    gap: 13px;
+    margin-top: 19px;
+    padding-top: 16px;
+}
+
+.properties-page .property-price strong {
+    font-size: 1.25rem;
+}
+
+.properties-page .property-actions {
+    gap: 6px;
+}
+
+.properties-page .property-action {
+    min-height: 40px;
+    padding: 8px 5px;
+    font-size: 0.54rem;
+    letter-spacing: 0.3px;
+}
+
+.properties-page .action-icon {
+    font-size: 12px;
+}
+
+/* =========================================================
+   TABLET — 2 COLUMNS
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .properties-page .properties-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .properties-page .property-gallery {
+        height: 280px;
+    }
+
+    .properties-page .property-content {
+        padding: 20px;
+    }
+}
+
+/* =========================================================
+   SMALL TABLET — 2 COLUMNS
+   ========================================================= */
+
+@media (max-width: 850px) {
+
+    .properties-page .properties-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .properties-page .property-gallery {
+        height: 240px;
+    }
+
+    .properties-page .property-content {
+        padding: 17px;
+    }
+
+    .properties-page .property-content h3 {
+        font-size: 1.2rem;
+    }
+
+    .properties-page .property-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================================
+   MOBILE — 1 COLUMN
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .properties-page .properties-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .properties-page .property-gallery {
+        height: 290px;
+    }
+
+    .properties-page .property-content {
+        padding: 20px;
+    }
+
+    .properties-page .property-content h3 {
+        font-size: 1.3rem;
+    }
+
+    .properties-page .property-actions {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .properties-page .property-action {
+        font-size: 0.55rem;
+    }
+}
+
+/* =========================================================
+   SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 400px) {
+
+    .properties-page .property-gallery {
+        height: 255px;
+    }
+
+    .properties-page .property-content {
+        padding: 17px;
+    }
+}
+
+/* =========================================================
+   EXTRA SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 340px) {
+
+    .properties-page .property-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================================
 TABLET
 ========================================================= */
 

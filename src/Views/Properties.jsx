@@ -94,6 +94,7 @@ function Properties({ category }) {
   const [selectedProperty, setSelectedProperty] = useState(null);
 
   const [selectedImage, setSelectedImage] = useState(null);
+  const [expandedDescriptions, setExpandedDescriptions] = useState({});
 
   /* =====================================================
        OPEN LIGHTBOX
@@ -112,7 +113,12 @@ function Properties({ category }) {
     setSelectedProperty(null);
     setSelectedImage(null);
   };
-
+const toggleDescription = (propertyId) => {
+  setExpandedDescriptions((previous) => ({
+    ...previous,
+    [propertyId]: !previous[propertyId],
+  }));
+};
   /* =====================================================
        PREVIOUS IMAGE
     ===================================================== */
@@ -382,11 +388,32 @@ function Properties({ category }) {
 
                   {/* DESCRIPTION */}
 
-                  {property.description && (
-                    <p className="property-description">
-                      {property.description}
-                    </p>
-                  )}
+                 {/* DESCRIPTION */}
+
+{property.description && (
+  <div className="property-description-wrapper">
+    <p
+      className={`property-description ${
+        expandedDescriptions[property._id] ? "expanded" : ""
+      }`}
+    >
+      {property.description}
+    </p>
+
+    {property.description.length > 100 && (
+      <button
+        type="button"
+        className="description-toggle"
+        onClick={() => toggleDescription(property._id)}
+        aria-expanded={!!expandedDescriptions[property._id]}
+      >
+        {expandedDescriptions[property._id]
+          ? "Voir moins"
+          : "Voir plus"}
+      </button>
+    )}
+  </div>
+)}
 
                   {/* =================================================
                                         PROPERTY DETAILS
