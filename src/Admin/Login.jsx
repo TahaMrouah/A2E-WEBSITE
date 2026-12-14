@@ -91,57 +91,63 @@ function Login() {
     // PASSWORD LOGIN
     // ========================================
 
-    const handleLogin = async (event) => {
-        event.preventDefault();
+    
+const handleLogin = async (event) => {
+    event.preventDefault();
 
-        setError("");
-        setSuccess("");
-        setLoading(true);
+    setError("");
+    setSuccess("");
+    setLoading(true);
 
-        try {
-            const response = await fetch(`${API_URL}/auth/login`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                credentials: "include",
-                body: JSON.stringify({
-                    email: email.trim(),
-                    password,
-                }),
-            });
+    try {
+        const response = await fetch(`${API_URL}/auth/login`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            credentials: "include",
+            body: JSON.stringify({
+                email: email.trim(),
+                password,
+            }),
+        });
 
-            const data = await response.json();
+        const data = await response.json();
 
-            if (!response.ok) {
-                setError(data.message || "Connexion impossible.");
+        // DEBUG: inspect the actual login response
+        console.log("LOGIN STATUS:", response.status);
+        console.log("LOGIN RESPONSE:", data);
+        console.log("OTP REQUIRED:", data.otpRequired);
 
-                if (data.retryAfter) {
-                    setResendCountdown(data.retryAfter);
-                }
-
-                return;
-            }
-
-            if (data.otpRequired) {
-                setStep("otp");
-                setPassword("");
-                setCode("");
-                setError("");
-                setSuccess(
-                    "Un code de vérification a été envoyé à votre adresse e-mail."
-                );
-                setResendCountdown(data.retryAfter || 60);
-            } else {
-                setError("Réponse serveur inattendue.");
-            }
-        } catch (err) {
-            console.error("Login error:", err);
-            setError("Impossible de contacter le serveur.");
-        } finally {
-            setLoading(false);
+        if (!response.ok) {
+            setError(data.message || "Connexion impossible.");
+            return;
         }
-    };
+
+        if (data.otpRequired === true) {
+            setStep("otp");
+            setPassword("");
+            setCode("");
+            setError("");
+            setSuccess(
+                "Un code de vérification a été envoyé à votre adresse e-mail."
+            );
+            setResendCountdown(data.retryAfter || 60);
+            return;
+        }
+
+        setError(
+            "Le serveur a répondu sans confirmer que la vérification OTP est requise."
+        );
+
+    } catch (err) {
+        console.error("Login error:", err);
+        setError("Impossible de contacter le serveur.");
+    } finally {
+        setLoading(false);
+    }
+};
+
 
     // ========================================
     // VERIFY OTP
@@ -171,6 +177,8 @@ function Login() {
             });
 
             const data = await response.json();
+            console.log("LOGIN RESPONSE:", data);
+console.log("OTP REQUIRED:", data.otpRequired);
 
             if (!response.ok) {
                 setError(data.message || "Code incorrect.");
