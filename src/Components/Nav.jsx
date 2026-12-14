@@ -18,6 +18,9 @@ import {
   FaChartLine,
   FaInfoCircle,
   FaEnvelope,
+  FaUserShield,
+  FaSignOutAlt,
+  FaTachometerAlt,
 } from "react-icons/fa";
 import useProperties from "../hooks/useProperties";
 
@@ -27,6 +30,51 @@ function Navb() {
   const [search, setSearch] = useState("");
   const [projectUnits, setProjectUnits] = useState([]);
   const [projectUnitsLoading, setProjectUnitsLoading] = useState(false);
+
+const [adminAuthenticated, setAdminAuthenticated] = useState(false);
+const [adminChecking, setAdminChecking] = useState(true);
+const [adminLoggingOut, setAdminLoggingOut] = useState(false);
+
+useEffect(() => {
+  let active = true;
+
+  const checkAdminSession = async () => {
+    try {
+      const response = await fetch(
+        "https://api.a2eimmo.ma/api/auth/me",
+        {
+          method: "GET",
+          credentials: "include",
+          cache: "no-store",
+        }
+      );
+
+      const data = await response.json();
+
+      if (active) {
+        setAdminAuthenticated(
+          response.ok && data.authenticated === true
+        );
+      }
+    } catch (error) {
+      if (active) {
+        setAdminAuthenticated(false);
+      }
+
+      console.error("Admin session check failed:", error);
+    } finally {
+      if (active) {
+        setAdminChecking(false);
+      }
+    }
+  };
+
+  checkAdminSession();
+
+  return () => {
+    active = false;
+  };
+}, [location.pathname]);
 
   const searchRef = useRef(null);
   const searchInputRef = useRef(null);
@@ -41,6 +89,34 @@ function Navb() {
     setSearchOpen(false);
     setSearch("");
   };
+
+const handleAdminLogout = async () => {
+  if (adminLoggingOut) return;
+
+  setAdminLoggingOut(true);
+
+  try {
+    const response = await fetch(
+      "https://api.a2eimmo.ma/api/auth/logout",
+      {
+        method: "POST",
+        credentials: "include",
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Logout failed");
+    }
+
+    setAdminAuthenticated(false);
+    closeNavbar();
+    navigate("/admin/login");
+  } catch (error) {
+    console.error("Admin logout failed:", error);
+  } finally {
+    setAdminLoggingOut(false);
+  }
+};
 
   // Normalize accents, uppercase/lowercase and surrounding spaces.
   const normalizeText = (value) =>
@@ -775,6 +851,68 @@ function Navb() {
                 </div>
               )}
             </div>
+
+{/* ADMIN ACCESS */}
+{!adminChecking && (
+  adminAuthenticated ? (
+    <NavDropdown
+      title={
+        <span className="admin-nav-trigger">
+          <span className="admin-avatar">
+            <FaUserShield />
+            <span className="admin-status-dot"></span>
+          </span>
+          <FaChevronDown className="admin-nav-chevron" />
+        </span>
+      }
+      id="admin-account-dropdown"
+      className="admin-nav-dropdown"
+      align="end"
+    >
+      <div className="admin-dropdown-heading">
+        <span className="admin-online-dot"></span>
+        <div>
+          <strong>Administrateur</strong>
+          <small>Session active</small>
+        </div>
+      </div>
+
+      <NavDropdown.Divider />
+
+      <NavDropdown.Item
+        as={Link}
+        to="/admin"
+        onClick={closeNavbar}
+      >
+        <FaTachometerAlt />
+        <span>Espace administration</span>
+      </NavDropdown.Item>
+
+      <NavDropdown.Divider />
+
+      <NavDropdown.Item
+        onClick={handleAdminLogout}
+        disabled={adminLoggingOut}
+        className="admin-logout-item"
+      >
+        <FaSignOutAlt />
+        <span>
+          {adminLoggingOut ? "Déconnexion..." : "Déconnexion"}
+        </span>
+      </NavDropdown.Item>
+    </NavDropdown>
+  ) : (
+    <Nav.Link
+      as={Link}
+      to="/admin/login"
+      className="link admin-login-link"
+      onClick={closeNavbar}
+    >
+      <FaUserShield className="admin-login-icon" />
+      Connexion admin
+    </Nav.Link>
+  )
+)}
 
             <Nav.Link
               as={Link}
