@@ -909,7 +909,7 @@ const handleAdminLogout = async () => {
       onClick={closeNavbar}
     >
       <FaUserShield className="admin-login-icon" />
-      Connexion admin
+      
     </Nav.Link>
   )
 )}
