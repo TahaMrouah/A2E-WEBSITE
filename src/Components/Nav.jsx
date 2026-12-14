@@ -35,6 +35,21 @@ const [adminAuthenticated, setAdminAuthenticated] = useState(false);
 const [adminChecking, setAdminChecking] = useState(true);
 const [adminLoggingOut, setAdminLoggingOut] = useState(false);
 
+
+
+  const searchRef = useRef(null);
+  const searchInputRef = useRef(null);
+
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const { properties = [], loading } = useProperties();
+
+  const closeNavbar = () => {
+    setExpanded(false);
+    setSearchOpen(false);
+    setSearch("");
+  };
 useEffect(() => {
   let active = true;
 
@@ -75,21 +90,6 @@ useEffect(() => {
     active = false;
   };
 }, [location.pathname]);
-
-  const searchRef = useRef(null);
-  const searchInputRef = useRef(null);
-
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  const { properties = [], loading } = useProperties();
-
-  const closeNavbar = () => {
-    setExpanded(false);
-    setSearchOpen(false);
-    setSearch("");
-  };
-
 const handleAdminLogout = async () => {
   if (adminLoggingOut) return;
 
