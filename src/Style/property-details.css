@@ -970,7 +970,29 @@
     margin-bottom: 65px;
 }
 
+.property-hero-title {
+    font-family: "Inter", "Arial", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #292929;
+    margin: 0;
+    padding: 0;
 
+    /* Consistent title height */
+    min-height: 45px;
+
+    /* Limit long titles */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+
+    /* Prevent awkward word spacing */
+    word-break: normal;
+    overflow-wrap: break-word;
+}
 .property-description h2,
 .property-characteristics h2,
 .property-features h2 {
