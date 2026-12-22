@@ -255,9 +255,9 @@ function PropertyDetails() {
                             {property.status || "À VENDRE"}
                         </span>
 
-                        <h1>
+                        <h6>
                             {property.title}
-                        </h1>
+                        </h6>
 
                         {property.location && (
                             <div className="property-hero-location">
