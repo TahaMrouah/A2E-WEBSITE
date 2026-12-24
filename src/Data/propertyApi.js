@@ -6,15 +6,23 @@ const API_URL = "https://api.a2eimmo.ma/api/properties";
 // PUBLIC
 // ========================================
 
+
 export async function getProperties() {
     const response = await fetch(API_URL);
 
+    const text = await response.text();
+
     if (!response.ok) {
-        throw new Error("Failed to load properties");
+        console.error("API ERROR:", response.status, text);
+
+        throw new Error(
+            `Failed to load properties: ${response.status} - ${text}`
+        );
     }
 
-    return await response.json();
+    return JSON.parse(text);
 }
+
 
 // ========================================
 // GET ONE PROPERTY
